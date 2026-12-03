@@ -574,49 +574,19 @@ description: >-
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        margin-top: 18px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
       }
-      .tags span {
+      .tags li {
         padding: 3px 11px;
         border-radius: 6px;
         background: var(--accent2-soft);
         color: var(--accent2);
         font: 500 0.82rem var(--sans);
       }
-      /* Research questions read as quotes: a rule down the left edge in the second accent. Under
-         the pointer the rule darkens and the quote becomes a box, with a border all round and a
-         fill. The box stays inside the column, so its right edge meets the section rules. */
-      .questions {
-        display: grid;
-        gap: 6px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-      .questions li {
-        padding: 9px 14px 10px 16px;
-        border: 1px solid transparent;
-        border-left: 3px solid var(--accent2-soft);
-        border-radius: 0 var(--radius) var(--radius) 0;
-        transition:
-          background-color 0.2s,
-          border-color 0.2s,
-          box-shadow 0.2s;
-      }
-      .questions li:hover {
-        background: var(--card);
-        border-color: var(--line);
-        border-left-color: var(--accent2);
-        box-shadow: var(--lift);
-      }
-      .questions p {
-        margin: 0;
-      }
-      .questions .tags {
-        margin-top: 8px;
-      }
-      .q-label {
-        margin: 26px 0 8px;
+      .tags-label {
+        margin: 26px 0 10px;
         font: 600 0.95rem var(--sans);
         color: var(--muted);
       }
@@ -1128,34 +1098,16 @@ description: >-
           >.
         </p>
         <p>
-          My research goal is to build agents that operate in the real world. Toward this goal, I work on embodied AI and computer vision, around the
-          questions below.
+          My research lies in embodied AI and computer vision. I am particularly interested in improving the deployment-time robustness of embodied
+          agents.
         </p>
-        <h3 class="q-label">Research Questions</h3>
-        <ol class="questions">
-          <li>
-            <p>
-              How can Vision-Language-Action (VLA) policies stay reliable on real robots, where the executed motion deviates from the commanded action
-              and inference is too slow for smooth control?
-            </p>
-            <div class="tags" aria-label="Topics">
-              <span>Vision-Language-Action Models</span>
-              <span>Real-World Deployment</span>
-            </div>
-          </li>
-          <li>
-            <p>Can a robot use a world model to foresee its own failure before it acts, and correct the action in advance?</p>
-            <div class="tags" aria-label="Topics">
-              <span>World Models</span>
-            </div>
-          </li>
-          <li>
-            <p>How can video models reason about when events happen and how they unfold over time, not only what appears in each frame?</p>
-            <div class="tags" aria-label="Topics">
-              <span>Video Understanding</span>
-            </div>
-          </li>
-        </ol>
+        <h3 class="tags-label">Research Interests</h3>
+        <ul class="tags">
+          <li>Vision-Language-Action Models</li>
+          <li>Real-World Deployment</li>
+          <li>World Models</li>
+          <li>Video Understanding</li>
+        </ul>
       </section>
 
       <section class="section" id="news">
@@ -1572,7 +1524,7 @@ description: >-
             },
             { rootMargin: "0px 0px -6% 0px" }
           );
-          document.querySelectorAll(".section h2, .section > p, .q-label, .questions li, .timeline li, .news li, .pub").forEach(function (el) {
+          document.querySelectorAll(".section h2, .section > p, .tags-label, .tags, .timeline li, .news li, .pub").forEach(function (el) {
             el.classList.add("reveal");
             revealer.observe(el);
           });
