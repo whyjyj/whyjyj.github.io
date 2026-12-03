@@ -1,4 +1,4 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>Yoonjae Baek (백윤재) — POSTECH GSAI</title> <meta name="description" content="Yoonjae Baek (백윤재) — M.S. student at POSTECH GSAI in the Computer Vision Lab, working on Embodied AI, Vision-Language-Action models, and video understanding."> <meta name="author" content="Yoonjae Baek"> <meta name="google-site-verification" content="QsG7p7I30yJudvCxiqKhinCl3FuSLxnjt9FkZtGCr00"> <meta name="keywords" content="Yoonjae Baek, 백윤재, POSTECH, academic website, research"> <link rel="canonical" href="https://whyjyj.github.io/"> <meta property="og:type" content="website"> <meta property="og:url" content="https://whyjyj.github.io/"> <meta property="og:title" content="Yoonjae Baek — POSTECH GSAI"> <meta property="og:description" content="Yoonjae Baek (백윤재) — M.S. student at POSTECH GSAI in the Computer Vision Lab, working on Embodied AI, Vision-Language-Action models, and video understanding."> <meta property="og:image" content="https://whyjyj.github.io/assets/img/profile.jpg"> <meta name="twitter:card" content="summary"> <script type="application/ld+json">
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>Yoonjae Baek (백윤재) — POSTECH GSAI</title> <meta name="description" content="Yoonjae Baek (백윤재) — M.S. student at POSTECH GSAI in the Computer Vision Lab, working on Embodied AI, Vision-Language-Action models, and video understanding."> <meta name="author" content="Yoonjae Baek"> <meta name="google-site-verification" content="QsG7p7I30yJudvCxiqKhinCl3FuSLxnjt9FkZtGCr00"> <meta name="keywords" content="Yoonjae Baek, 백윤재, POSTECH, academic website, research"> <link rel="canonical" href="https://whyjyj.github.io/"> <meta property="og:type" content="website"> <meta property="og:url" content="https://whyjyj.github.io/"> <meta property="og:title" content="Yoonjae Baek (백윤재) — POSTECH GSAI"> <meta property="og:description" content="Yoonjae Baek (백윤재) — M.S. student at POSTECH GSAI in the Computer Vision Lab, working on Embodied AI, Vision-Language-Action models, and video understanding."> <meta property="og:image" content="https://whyjyj.github.io/assets/img/profile.jpg"> <meta name="twitter:card" content="summary"> <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
@@ -16,7 +16,7 @@
             "url": "https://whyjyj.github.io/",
             "name": "Yoonjae Baek (백윤재) — POSTECH GSAI",
             "isPartOf": { "@id": "https://whyjyj.github.io/#website" },
-            "dateModified": "2026-12-03T15:13:52+00:00",
+            "dateModified": "2026-12-03T15:37:56+00:00",
             "mainEntity": { "@id": "https://whyjyj.github.io/#person" }
           },
           {
@@ -550,11 +550,11 @@
       }
       /* Research questions read as quotes: a rule down the left edge in the second accent. Under
          the pointer the rule darkens and the quote becomes a box, with a border all round and a
-         fill. The list bleeds 14px to the right so the text still ends at the column edge. */
+         fill. The box stays inside the column, so its right edge meets the section rules. */
       .questions {
         display: grid;
         gap: 6px;
-        margin: 0 -14px 0 0;
+        margin: 0;
         padding: 0;
         list-style: none;
       }
@@ -745,10 +745,15 @@
       :root[data-theme="dark"] .pub .thumb {
         filter: brightness(0.88);
       }
+      /* Every figure sits whole in the same 2:1 frame, whatever its own shape, so the cards line
+         up. The white backing belongs to the image, so the dark-mode dimming covers it too. */
       .pub .thumb {
         display: block;
         width: 100%;
         height: auto;
+        aspect-ratio: 2 / 1;
+        object-fit: contain;
+        background: #fff;
       }
       /* Preprints read in muted grey; a published paper gets its venue in the accent and an accent
          rule down the card's left edge, so it stands out without a badge. */
