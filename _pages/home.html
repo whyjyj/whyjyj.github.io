@@ -209,8 +209,16 @@ description: >-
         scroll-padding-top: 52px;
       }
       body {
-        /* Positioned so the layer of specks can span the whole page rather than one viewport. */
+        /* Positioned so the layer of still stars can span the whole page rather than one
+           viewport. The background is a soft glow below the hero: large patches of the two
+           accents, alternating sides down the page. Being positioned, <body> paints it over the
+           star layers and the veil behind the text, so the veil dims the stars but not the glow. */
         position: relative;
+        background:
+          radial-gradient(620px 440px at 100% 22%, rgba(var(--net-rgb), calc(0.11 * var(--glow-gain))), transparent 70%),
+          radial-gradient(580px 480px at 0% 45%, rgba(var(--net-rgb2), calc(0.1 * var(--glow-gain))), transparent 70%),
+          radial-gradient(660px 460px at 100% 70%, rgba(var(--net-rgb), calc(0.1 * var(--glow-gain))), transparent 70%),
+          radial-gradient(560px 420px at 8% 95%, rgba(var(--net-rgb2), calc(0.09 * var(--glow-gain))), transparent 70%);
         margin: 0;
         color: var(--text);
         font: 1rem/1.7 var(--sans);
@@ -232,25 +240,35 @@ description: >-
         outline-offset: 2px;
       }
       .container {
+        position: relative;
         max-width: 860px;
         margin: 0 auto;
         padding: 44px 20px 56px;
       }
+      /* A veil of the page colour behind the text column, so the still stars further down show
+         only faintly where there is text to read and at full strength in the margins. It fades
+         in below the hero, leaving the animated sky alone, and its edges are soft. The glow is
+         painted over it (see <body>), so it does not show as a panel. */
+      .container::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.78;
+        background: linear-gradient(to right, transparent, var(--bg) 36px, var(--bg) calc(100% - 36px), transparent);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 360px, #000 640px);
+        mask-image: linear-gradient(to bottom, transparent 360px, #000 640px);
+      }
 
       /* ---------- background ---------- */
-      /* Below the hero the sky carries on, still: sparse four-point stars over a soft glow. One
-         layer spans the whole page and fades in under the animated sky. The glow is large soft
-         patches of the two accents, alternating sides down the page. */
+      /* Below the hero the sky carries on, still: sparse four-point stars. One layer spans the
+         whole page and fades in under the animated sky. */
       .bg-deep {
         position: absolute;
         inset: 0;
         z-index: -2;
         pointer-events: none;
-        background:
-          radial-gradient(620px 440px at 100% 22%, rgba(var(--net-rgb), calc(0.11 * var(--glow-gain))), transparent 70%),
-          radial-gradient(580px 480px at 0% 45%, rgba(var(--net-rgb2), calc(0.1 * var(--glow-gain))), transparent 70%),
-          radial-gradient(660px 460px at 100% 70%, rgba(var(--net-rgb), calc(0.1 * var(--glow-gain))), transparent 70%),
-          radial-gradient(560px 420px at 8% 95%, rgba(var(--net-rgb2), calc(0.09 * var(--glow-gain))), transparent 70%);
         -webkit-mask-image: linear-gradient(to bottom, transparent 360px, #000 640px);
         mask-image: linear-gradient(to bottom, transparent 360px, #000 640px);
       }
@@ -287,6 +305,9 @@ description: >-
         mask-size: 557px 557px;
       }
       @media print {
+        body {
+          background: none;
+        }
         .bg-deep {
           display: none;
         }
