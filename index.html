@@ -1,15 +1,41 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>Yoonjae Baek (백윤재)</title> <meta name="description" content="Yoonjae Baek (백윤재) — M.S. student at POSTECH GSAI in the Computer Vision Lab, working on Embodied AI, Vision-Language-Action models, and video understanding."> <meta name="author" content="Yoonjae Baek"> <meta name="keywords" content="Yoonjae Baek, 백윤재, POSTECH, academic website, research"> <link rel="canonical" href="https://whyjyj.github.io/"> <meta property="og:type" content="website"> <meta property="og:url" content="https://whyjyj.github.io/"> <meta property="og:title" content="Yoonjae Baek — POSTECH GSAI"> <meta property="og:description" content="Yoonjae Baek (백윤재) — M.S. student at POSTECH GSAI in the Computer Vision Lab, working on Embodied AI, Vision-Language-Action models, and video understanding."> <meta property="og:image" content="https://whyjyj.github.io/assets/img/profile.jpg"> <meta name="twitter:card" content="summary"> <script type="application/ld+json">
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>Yoonjae Baek (백윤재) — POSTECH GSAI</title> <meta name="description" content="Yoonjae Baek (백윤재) — M.S. student at POSTECH GSAI in the Computer Vision Lab, working on Embodied AI, Vision-Language-Action models, and video understanding."> <meta name="author" content="Yoonjae Baek"> <meta name="keywords" content="Yoonjae Baek, 백윤재, POSTECH, academic website, research"> <link rel="canonical" href="https://whyjyj.github.io/"> <meta property="og:type" content="website"> <meta property="og:url" content="https://whyjyj.github.io/"> <meta property="og:title" content="Yoonjae Baek — POSTECH GSAI"> <meta property="og:description" content="Yoonjae Baek (백윤재) — M.S. student at POSTECH GSAI in the Computer Vision Lab, working on Embodied AI, Vision-Language-Action models, and video understanding."> <meta property="og:image" content="https://whyjyj.github.io/assets/img/profile.jpg"> <meta name="twitter:card" content="summary"> <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Yoonjae Baek",
-        "alternateName": "백윤재",
-        "url": "https://whyjyj.github.io/",
-        "affiliation": { "@type": "CollegeOrUniversity", "name": "POSTECH" },
-        "sameAs": [
-          "https://github.com/whyjyj",
-          "https://scholar.google.com/citations?user=bRxRkzQAAAAJ",
-          "https://www.linkedin.com/in/whyjyj/"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://whyjyj.github.io/#website",
+            "url": "https://whyjyj.github.io/",
+            "name": "Yoonjae Baek",
+            "alternateName": ["백윤재", "Yoonjae Baek (백윤재)"],
+            "inLanguage": "en"
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://whyjyj.github.io/#page",
+            "url": "https://whyjyj.github.io/",
+            "name": "Yoonjae Baek (백윤재) — POSTECH GSAI",
+            "isPartOf": { "@id": "https://whyjyj.github.io/#website" },
+            "dateModified": "2026-12-03T09:39:33+00:00",
+            "mainEntity": { "@id": "https://whyjyj.github.io/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://whyjyj.github.io/#person",
+            "name": "Yoonjae Baek",
+            "alternateName": "백윤재",
+            "url": "https://whyjyj.github.io/",
+            "image": "https://whyjyj.github.io/assets/img/profile.jpg",
+            "description": "Yoonjae Baek (백윤재) — M.S. student at POSTECH GSAI in the Computer Vision Lab, working on Embodied AI, Vision-Language-Action models, and video understanding.",
+            "jobTitle": "M.S. Student",
+            "affiliation": { "@type": "CollegeOrUniversity", "name": "POSTECH", "url": "https://www.postech.ac.kr/" },
+            "knowsAbout": ["Embodied AI", "Vision-Language-Action models", "Video understanding", "Computer vision"],
+            "sameAs": [
+              "https://github.com/whyjyj",
+              "https://scholar.google.com/citations?user=bRxRkzQAAAAJ",
+              "https://www.linkedin.com/in/whyjyj/"
+            ]
+          }
         ]
       }
     </script> <link rel="icon" href="data:,"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500&amp;text=%EB%B0%B1%EC%9C%A4%EC%9E%AC&amp;display=swap"> <script>
@@ -22,13 +48,29 @@
         } catch (e) {}
         document.documentElement.dataset.theme = theme;
       })();
-    </script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-D9KM3D0DFH"></script> <script>
+    </script> <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
-      gtag("js", new Date());
-      gtag("config", "G-D9KM3D0DFH");
+      function loadAnalytics() {
+        if (window.analyticsLoaded) return;
+        window.analyticsLoaded = true;
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-D9KM3D0DFH";
+        document.head.appendChild(s);
+        gtag("js", new Date());
+        gtag("config", "G-D9KM3D0DFH");
+      }
+      (function () {
+        var consentRequired = "true" === "true";
+        var consent = null;
+        try {
+          consent = localStorage.getItem("cookieConsent");
+        } catch (e) {}
+        if (!consentRequired || consent === "granted") loadAnalytics();
+      })();
     </script> <style>
       :root {
         --bg: #fbfaf7;
@@ -560,6 +602,86 @@
         color: var(--muted);
         text-align: center;
       }
+      footer button {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      footer button:hover {
+        color: var(--accent);
+      }
+
+      /* ---------- cookie banner ---------- */
+      .cookie-banner {
+        position: fixed;
+        left: 50%;
+        bottom: 16px;
+        z-index: 20;
+        transform: translateX(-50%);
+        width: min(560px, calc(100% - 24px));
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+        font-size: 0.86rem;
+        line-height: 1.45;
+      }
+      .cookie-banner[hidden] {
+        display: none;
+      }
+      .cookie-banner p {
+        margin: 0;
+        flex: 1;
+      }
+      .cookie-banner .cookie-actions {
+        display: flex;
+        gap: 8px;
+        font: 0.78rem var(--mono);
+      }
+      .cookie-banner button {
+        padding: 5px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .cookie-banner button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .cookie-banner button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--bg);
+      }
+      .cookie-banner button.primary:hover {
+        opacity: 0.88;
+        color: var(--bg);
+      }
+      @media (max-width: 480px) {
+        .cookie-banner {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .cookie-banner .cookie-actions {
+          justify-content: flex-end;
+        }
+      }
+      @media print {
+        .cookie-banner {
+          display: none;
+        }
+      }
 
       @media (max-width: 640px) {
         .container {
@@ -685,7 +807,7 @@
   year    = {2026},
   doi     = {10.1016/j.neucom.2026.135268}
 }
-          </pre> </article> </section> <section class="section" id="experience"> <h2> <span class="num">04</span><span>Experience</span><span class="rule"></span> </h2> <ul class="rows"> <li> <span class="ts">Feb 2025 – Present</span> <span>Research and Teaching Assistant, Computer Vision Lab, POSTECH <span class="sub">Pohang, South Korea</span></span> </li> <li> <span class="ts">Jan 2024 – Jun 2024</span> <span>Undergraduate Research Intern, <a href="https://aim.skku.edu/" target="_blank" rel="noopener">AI &amp; Media (AIM) Lab</a>, <a href="https://www.skku.edu/" target="_blank" rel="noopener">Sungkyunkwan University</a> <span class="sub">Seoul, South Korea</span> <span class="sub">Advisor: <span class="nb">Prof. <a href="https://www.csehong.com/" target="_blank" rel="noopener">Sungeun Hong</a></span></span></span> </li> <li> <span class="ts">Nov 2019 – Nov 2020</span> <span>President, Student Council of the Department of Computer Education, Sungkyunkwan University <span class="sub">Seoul, South Korea</span></span> </li> </ul> </section> <section class="section" id="education"> <h2> <span class="num">05</span><span>Education</span><span class="rule"></span> </h2> <ul class="rows"> <li> <span class="ts">Feb 2025 – Present</span> <span>M.S. in Artificial Intelligence, POSTECH <span class="sub">Graduate School of Artificial Intelligence</span> <span class="sub">Pohang, South Korea</span> <span class="sub">Advisor: <span class="nb">Prof. Suha Kwak</span></span></span> </li> <li> <span class="ts">Mar 2018 – Feb 2025</span> <span>B.S. in Computer Education, Sungkyunkwan University <span class="sub">Seoul, South Korea</span> <span class="sub">Advisor: <span class="nb">Prof. Sungeun Hong</span></span></span> </li> </ul> </section> <section class="section" id="honors"> <h2> <span class="num">06</span><span>Honors &amp; Service</span><span class="rule"></span> </h2> <ul class="rows month"> <li id="honor-ipiu-2026"> <span class="ts">Feb 2026</span> <span><strong>Gold Prize</strong>, 38th Workshop on Image Processing and Image Understanding <span class="nb">(IPIU 2026)</span> <span class="sub">Jeju, South Korea</span> <span class="sub">Top 3 of 368 papers · EventCoT</span></span> </li> <li> <span class="ts">Sep 2025</span> <span>Student Volunteer, Conference on Robot Learning <span class="nb">(CoRL 2025)</span> <span class="sub">Seoul, South Korea</span></span> </li> </ul> </section> <footer>© 2026 Yoonjae Baek · Last updated Oct 2026</footer> </main> <script>
+          </pre> </article> </section> <section class="section" id="experience"> <h2> <span class="num">04</span><span>Experience</span><span class="rule"></span> </h2> <ul class="rows"> <li> <span class="ts">Feb 2025 – Present</span> <span>Research and Teaching Assistant, Computer Vision Lab, POSTECH <span class="sub">Pohang, South Korea</span></span> </li> <li> <span class="ts">Jan 2024 – Jun 2024</span> <span>Undergraduate Research Intern, <a href="https://aim.skku.edu/" target="_blank" rel="noopener">AI &amp; Media (AIM) Lab</a>, <a href="https://www.skku.edu/" target="_blank" rel="noopener">Sungkyunkwan University</a> <span class="sub">Seoul, South Korea</span> <span class="sub">Advisor: <span class="nb">Prof. <a href="https://www.csehong.com/" target="_blank" rel="noopener">Sungeun Hong</a></span></span></span> </li> <li> <span class="ts">Nov 2019 – Nov 2020</span> <span>President, Student Council of the Department of Computer Education, Sungkyunkwan University <span class="sub">Seoul, South Korea</span></span> </li> </ul> </section> <section class="section" id="education"> <h2> <span class="num">05</span><span>Education</span><span class="rule"></span> </h2> <ul class="rows"> <li> <span class="ts">Feb 2025 – Present</span> <span>M.S. in Artificial Intelligence, POSTECH <span class="sub">Graduate School of Artificial Intelligence</span> <span class="sub">Pohang, South Korea</span> <span class="sub">Advisor: <span class="nb">Prof. Suha Kwak</span></span></span> </li> <li> <span class="ts">Mar 2018 – Feb 2025</span> <span>B.S. in Computer Education, Sungkyunkwan University <span class="sub">Seoul, South Korea</span> <span class="sub">Advisor: <span class="nb">Prof. Sungeun Hong</span></span></span> </li> </ul> </section> <section class="section" id="honors"> <h2> <span class="num">06</span><span>Honors &amp; Service</span><span class="rule"></span> </h2> <ul class="rows month"> <li id="honor-ipiu-2026"> <span class="ts">Feb 2026</span> <span><strong>Gold Prize</strong>, 38th Workshop on Image Processing and Image Understanding <span class="nb">(IPIU 2026)</span> <span class="sub">Jeju, South Korea</span> <span class="sub">Top 3 of 368 papers · EventCoT</span></span> </li> <li> <span class="ts">Sep 2025</span> <span>Student Volunteer, Conference on Robot Learning <span class="nb">(CoRL 2025)</span> <span class="sub">Seoul, South Korea</span></span> </li> </ul> </section> <footer> © 2026 Yoonjae Baek · Last updated Dec 2026 · <button type="button" id="cookieSettings">Cookie settings</button> </footer> </main> <div id="cookieBanner" class="cookie-banner" role="region" aria-label="Cookie consent" hidden> <p>This site uses Google Analytics cookies to count visits. They are set only if you accept.</p> <div class="cookie-actions"> <button type="button" data-consent="denied">Decline</button> <button type="button" data-consent="granted" class="primary">Accept</button> </div> </div> <script>
       (function () {
         var root = document.documentElement;
         document.getElementById("themeToggle").addEventListener("click", function () {
@@ -695,6 +817,41 @@
             localStorage.setItem("theme", next);
           } catch (e) {}
         });
+
+        // Cookie banner: shown until the visitor answers; the footer button reopens it. Declining
+        // after an earlier accept also clears the Analytics cookies already set.
+        var banner = document.getElementById("cookieBanner");
+        if (banner) {
+          var consent = null;
+          try {
+            consent = localStorage.getItem("cookieConsent");
+          } catch (e) {}
+          if (consent !== "granted" && consent !== "denied") banner.hidden = false;
+          banner.querySelectorAll("[data-consent]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var choice = btn.dataset.consent;
+              try {
+                localStorage.setItem("cookieConsent", choice);
+              } catch (e) {}
+              banner.hidden = true;
+              if (choice === "granted") {
+                loadAnalytics();
+              } else {
+                window["ga-disable-G-D9KM3D0DFH"] = true;
+                document.cookie.split(";").forEach(function (c) {
+                  var name = c.split("=")[0].trim();
+                  if (name.indexOf("_ga") === 0) {
+                    document.cookie = name + "=; Max-Age=0; path=/; domain=" + location.hostname;
+                    document.cookie = name + "=; Max-Age=0; path=/";
+                  }
+                });
+              }
+            });
+          });
+          document.getElementById("cookieSettings").addEventListener("click", function () {
+            banner.hidden = false;
+          });
+        }
 
         var email = document.getElementById("emailLink");
         email.href = "mailto:" + email.dataset.user + "@" + email.dataset.host;
