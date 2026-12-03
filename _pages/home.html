@@ -94,11 +94,11 @@ description: >-
     <!-- Resolve the theme before first paint so the page never flashes the wrong colours. -->
     <script>
       (function () {
-        var theme = "light";
+        // Dark is the default for everyone, whatever their system setting: the page is designed
+        // around the night sky. Only a visitor's own choice on the toggle overrides it.
+        var theme = "dark";
         try {
-          var stored = localStorage.getItem("theme");
-          if (stored === "light" || stored === "dark") theme = stored;
-          else if (window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+          if (localStorage.getItem("theme") === "light") theme = "light";
         } catch (e) {}
         document.documentElement.dataset.theme = theme;
       })();
