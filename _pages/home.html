@@ -15,7 +15,7 @@ description: >-
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Yoonjae Baek (백윤재)</title>
+    <title>Yoonjae Baek (백윤재) — POSTECH GSAI</title>
     <meta name="description" content="{{ page.description | strip }}" />
     <meta name="author" content="Yoonjae Baek" />
     <!-- Search-engine ownership tags. This page skips the al-folio layout, so they are rendered
@@ -35,18 +35,46 @@ description: >-
     <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/img/profile.jpg" />
     <meta name="twitter:card" content="summary" />
 
+    <!-- WebSite gives Google the site name to show in results; ProfilePage marks this page as
+         being about the one Person. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Yoonjae Baek",
-        "alternateName": "백윤재",
-        "url": "{{ site.url }}{{ site.baseurl }}/",
-        "affiliation": { "@type": "CollegeOrUniversity", "name": "POSTECH" },
-        "sameAs": [
-          "https://github.com/{{ site.data.socials.github_username }}",
-          "https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}",
-          "https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}/"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "{{ site.url }}{{ site.baseurl }}/#website",
+            "url": "{{ site.url }}{{ site.baseurl }}/",
+            "name": "Yoonjae Baek",
+            "alternateName": ["백윤재", "Yoonjae Baek (백윤재)"],
+            "inLanguage": "en"
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "{{ site.url }}{{ site.baseurl }}/#page",
+            "url": "{{ site.url }}{{ site.baseurl }}/",
+            "name": "Yoonjae Baek (백윤재) — POSTECH GSAI",
+            "isPartOf": { "@id": "{{ site.url }}{{ site.baseurl }}/#website" },
+            "dateModified": "{{ site.time | date_to_xmlschema }}",
+            "mainEntity": { "@id": "{{ site.url }}{{ site.baseurl }}/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "{{ site.url }}{{ site.baseurl }}/#person",
+            "name": "Yoonjae Baek",
+            "alternateName": "백윤재",
+            "url": "{{ site.url }}{{ site.baseurl }}/",
+            "image": "{{ site.url }}{{ site.baseurl }}/assets/img/profile.jpg",
+            "description": "{{ page.description | strip }}",
+            "jobTitle": "M.S. Student",
+            "affiliation": { "@type": "CollegeOrUniversity", "name": "POSTECH", "url": "https://www.postech.ac.kr/" },
+            "knowsAbout": ["Embodied AI", "Vision-Language-Action models", "Video understanding", "Computer vision"],
+            "sameAs": [
+              "https://github.com/{{ site.data.socials.github_username }}",
+              "https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}",
+              "https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}/"
+            ]
+          }
         ]
       }
     </script>
@@ -77,14 +105,31 @@ description: >-
     </script>
 
     {%- if site.analytics.google %}
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google }}"></script>
+    <!-- With enable_cookie_consent on, Analytics loads only once the visitor has accepted in the
+         cookie banner; with it off, it loads straight away. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
-      gtag("js", new Date());
-      gtag("config", "{{ site.analytics.google }}");
+      function loadAnalytics() {
+        if (window.analyticsLoaded) return;
+        window.analyticsLoaded = true;
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google }}";
+        document.head.appendChild(s);
+        gtag("js", new Date());
+        gtag("config", "{{ site.analytics.google }}");
+      }
+      (function () {
+        var consentRequired = "{{ site.enable_cookie_consent }}" === "true";
+        var consent = null;
+        try {
+          consent = localStorage.getItem("cookieConsent");
+        } catch (e) {}
+        if (!consentRequired || consent === "granted") loadAnalytics();
+      })();
     </script>
     {%- endif %}
 
@@ -621,6 +666,86 @@ description: >-
         color: var(--muted);
         text-align: center;
       }
+      footer button {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      footer button:hover {
+        color: var(--accent);
+      }
+
+      /* ---------- cookie banner ---------- */
+      .cookie-banner {
+        position: fixed;
+        left: 50%;
+        bottom: 16px;
+        z-index: 20;
+        transform: translateX(-50%);
+        width: min(560px, calc(100% - 24px));
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+        font-size: 0.86rem;
+        line-height: 1.45;
+      }
+      .cookie-banner[hidden] {
+        display: none;
+      }
+      .cookie-banner p {
+        margin: 0;
+        flex: 1;
+      }
+      .cookie-banner .cookie-actions {
+        display: flex;
+        gap: 8px;
+        font: 0.78rem var(--mono);
+      }
+      .cookie-banner button {
+        padding: 5px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .cookie-banner button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .cookie-banner button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--bg);
+      }
+      .cookie-banner button.primary:hover {
+        opacity: 0.88;
+        color: var(--bg);
+      }
+      @media (max-width: 480px) {
+        .cookie-banner {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .cookie-banner .cookie-actions {
+          justify-content: flex-end;
+        }
+      }
+      @media print {
+        .cookie-banner {
+          display: none;
+        }
+      }
 
       @media (max-width: 640px) {
         .container {
@@ -1104,8 +1229,22 @@ description: >-
         </ul>
       </section>
 
-      <footer>© {{ site.time | date: "%Y" }} Yoonjae Baek · Last updated {{ site.time | date: "%b %Y" }}</footer>
+      <footer>
+        © {{ site.time | date: "%Y" }} Yoonjae Baek · Last updated {{ site.time | date: "%b %Y" }} {%- if site.enable_cookie_consent and
+        site.analytics.google %} · <button type="button" id="cookieSettings">Cookie settings</button>
+        {%- endif %}
+      </footer>
     </main>
+
+    {%- if site.enable_cookie_consent and site.analytics.google %}
+    <div id="cookieBanner" class="cookie-banner" role="region" aria-label="Cookie consent" hidden>
+      <p>This site uses Google Analytics cookies to count visits. They are set only if you accept.</p>
+      <div class="cookie-actions">
+        <button type="button" data-consent="denied">Decline</button>
+        <button type="button" data-consent="granted" class="primary">Accept</button>
+      </div>
+    </div>
+    {%- endif %}
 
     <script>
       (function () {
@@ -1117,6 +1256,41 @@ description: >-
             localStorage.setItem("theme", next);
           } catch (e) {}
         });
+
+        // Cookie banner: shown until the visitor answers; the footer button reopens it. Declining
+        // after an earlier accept also clears the Analytics cookies already set.
+        var banner = document.getElementById("cookieBanner");
+        if (banner) {
+          var consent = null;
+          try {
+            consent = localStorage.getItem("cookieConsent");
+          } catch (e) {}
+          if (consent !== "granted" && consent !== "denied") banner.hidden = false;
+          banner.querySelectorAll("[data-consent]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var choice = btn.dataset.consent;
+              try {
+                localStorage.setItem("cookieConsent", choice);
+              } catch (e) {}
+              banner.hidden = true;
+              if (choice === "granted") {
+                loadAnalytics();
+              } else {
+                window["ga-disable-{{ site.analytics.google }}"] = true;
+                document.cookie.split(";").forEach(function (c) {
+                  var name = c.split("=")[0].trim();
+                  if (name.indexOf("_ga") === 0) {
+                    document.cookie = name + "=; Max-Age=0; path=/; domain=" + location.hostname;
+                    document.cookie = name + "=; Max-Age=0; path=/";
+                  }
+                });
+              }
+            });
+          });
+          document.getElementById("cookieSettings").addEventListener("click", function () {
+            banner.hidden = false;
+          });
+        }
 
         var email = document.getElementById("emailLink");
         email.href = "mailto:" + email.dataset.user + "@" + email.dataset.host;
