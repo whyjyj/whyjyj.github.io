@@ -809,10 +809,15 @@ description: >-
       :root[data-theme="dark"] .pub .thumb {
         filter: brightness(0.88);
       }
+      /* Every figure sits whole in the same 2:1 frame, whatever its own shape, so the cards line
+         up. The white backing belongs to the image, so the dark-mode dimming covers it too. */
       .pub .thumb {
         display: block;
         width: 100%;
         height: auto;
+        aspect-ratio: 2 / 1;
+        object-fit: contain;
+        background: #fff;
       }
       /* Preprints read in muted grey; a published paper gets its venue in the accent and an accent
          rule down the card's left edge, so it stands out without a badge. */
