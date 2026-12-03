@@ -154,6 +154,17 @@ description: >-
         --sans: "Inter", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
         --radius: 8px;
         --radius-sm: 6px;
+        /* The night-sky canvas reads these two rgb triplets. */
+        --net-rgb: 42, 102, 214;
+        --net-rgb2: 109, 79, 214;
+        /* The still stars further down, and how strongly they and the glow show. A pale page
+           needs deeper colours and a stronger glow than a dark one for the same effect. The
+           animated sky is held back slightly instead: at full strength it glares. */
+        --speck-rgb: 62, 92, 170;
+        --speck-rgb2: 104, 78, 190;
+        --speck-strength: 0.8;
+        --glow-gain: 2.2;
+        --sky-strength: 0.88;
         /* The tint the page background fades from, at the very top. */
         --bg-top: #dfe5ee;
         --bar-bg: rgba(239, 241, 244, 0.8);
@@ -171,6 +182,13 @@ description: >-
         --accent2: #b9a8ff;
         --accent2-soft: rgba(185, 168, 255, 0.14);
         --card: rgba(22, 26, 34, 0.72);
+        --net-rgb: 122, 167, 255;
+        --net-rgb2: 185, 168, 255;
+        --speck-rgb: 122, 167, 255;
+        --speck-rgb2: 185, 168, 255;
+        --speck-strength: 0.7;
+        --glow-gain: 1;
+        --sky-strength: 1;
         --bg-top: #151f35;
         --bar-bg: rgba(15, 17, 21, 0.8);
         --lift: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 36px -10px rgba(90, 140, 255, 0.3);
@@ -183,12 +201,16 @@ description: >-
          a reader's own browser font size still applies. */
       html {
         font-size: 93.75%;
-        /* The page colour fades from a tint at the top into the plain colour. */
+        /* The page colour sits here rather than on <body>, so the canvas (behind the content at
+           a negative z-index) is not painted over. It fades from a tint at the top into the
+           plain page colour. */
         background: linear-gradient(to bottom, var(--bg-top), transparent 480px) no-repeat var(--bg);
         /* Anchor jumps stop below the sticky bar. */
         scroll-padding-top: 52px;
       }
       body {
+        /* Positioned so the layer of specks can span the whole page rather than one viewport. */
+        position: relative;
         margin: 0;
         color: var(--text);
         font: 1rem/1.7 var(--sans);
@@ -213,6 +235,74 @@ description: >-
         max-width: 860px;
         margin: 0 auto;
         padding: 44px 20px 56px;
+      }
+
+      /* ---------- background ---------- */
+      /* Below the hero the sky carries on, still: sparse four-point stars over a soft glow. One
+         layer spans the whole page and fades in under the animated sky. The glow is large soft
+         patches of the two accents, alternating sides down the page. */
+      .bg-deep {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+        background:
+          radial-gradient(620px 440px at 100% 22%, rgba(var(--net-rgb), calc(0.11 * var(--glow-gain))), transparent 70%),
+          radial-gradient(580px 480px at 0% 45%, rgba(var(--net-rgb2), calc(0.1 * var(--glow-gain))), transparent 70%),
+          radial-gradient(660px 460px at 100% 70%, rgba(var(--net-rgb), calc(0.1 * var(--glow-gain))), transparent 70%),
+          radial-gradient(560px 420px at 8% 95%, rgba(var(--net-rgb2), calc(0.09 * var(--glow-gain))), transparent 70%);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 360px, #000 640px);
+        mask-image: linear-gradient(to bottom, transparent 360px, #000 640px);
+      }
+      /* The stars are a flat colour seen through a mask: small SVG tiles of star shapes and a few
+         specks, so the colour can follow the theme. One layer per accent; tiles of different
+         sizes keep the repeat from showing. */
+      .bg-deep::before,
+      .bg-deep::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: var(--speck-strength);
+      }
+      .bg-deep::before {
+        background: rgb(var(--speck-rgb));
+        -webkit-mask-image:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='487' height='487'%3E%3Cpath fill-opacity='1' d='M60 64Q60 70 66 70Q60 70 60 76Q60 70 54 70Q60 70 60 64Z'/%3E%3Ccircle fill-opacity='1' cx='60' cy='70' r='1.44'/%3E%3Cpath fill-opacity='0.8' d='M310 145.5Q310 150 314.5 150Q310 150 310 154.5Q310 150 305.5 150Q310 150 310 145.5Z'/%3E%3Ccircle fill-opacity='0.8' cx='310' cy='150' r='1.08'/%3E%3Cpath fill-opacity='0.95' d='M180 323Q180 330 187 330Q180 330 180 337Q180 330 173 330Q180 330 180 323Z'/%3E%3Ccircle fill-opacity='0.95' cx='180' cy='330' r='1.68'/%3E%3Cpath fill-opacity='0.85' d='M420 395Q420 400 425 400Q420 400 420 405Q420 400 415 400Q420 400 420 395Z'/%3E%3Ccircle fill-opacity='0.85' cx='420' cy='400' r='1.2'/%3E%3Cpath fill-opacity='0.7' d='M250 36.5Q250 40 253.5 40Q250 40 250 43.5Q250 40 246.5 40Q250 40 250 36.5Z'/%3E%3Ccircle fill-opacity='0.7' cx='250' cy='40' r='0.84'/%3E%3Ccircle fill-opacity='0.7' cx='120' cy='210' r='1.1'/%3E%3Ccircle fill-opacity='0.6' cx='380' cy='270' r='0.9'/%3E%3Ccircle fill-opacity='0.7' cx='30' cy='420' r='1.2'/%3E%3Ccircle fill-opacity='0.6' cx='460' cy='60' r='0.9'/%3E%3C/svg%3E"),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='631' height='631'%3E%3Cpath fill-opacity='0.9' d='M500 114.5Q500 120 505.5 120Q500 120 500 125.5Q500 120 494.5 120Q500 120 500 114.5Z'/%3E%3Ccircle fill-opacity='0.9' cx='500' cy='120' r='1.32'/%3E%3Cpath fill-opacity='0.8' d='M140 516Q140 520 144 520Q140 520 140 524Q140 520 136 520Q140 520 140 516Z'/%3E%3Ccircle fill-opacity='0.8' cx='140' cy='520' r='0.96'/%3E%3Cpath fill-opacity='0.95' d='M350 353.5Q350 360 356.5 360Q350 360 350 366.5Q350 360 343.5 360Q350 360 350 353.5Z'/%3E%3Ccircle fill-opacity='0.95' cx='350' cy='360' r='1.56'/%3E%3Ccircle fill-opacity='0.6' cx='80' cy='100' r='1'/%3E%3Ccircle fill-opacity='0.65' cx='560' cy='480' r='1.1'/%3E%3Ccircle fill-opacity='0.6' cx='260' cy='230' r='0.9'/%3E%3C/svg%3E");
+        mask-image:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='487' height='487'%3E%3Cpath fill-opacity='1' d='M60 64Q60 70 66 70Q60 70 60 76Q60 70 54 70Q60 70 60 64Z'/%3E%3Ccircle fill-opacity='1' cx='60' cy='70' r='1.44'/%3E%3Cpath fill-opacity='0.8' d='M310 145.5Q310 150 314.5 150Q310 150 310 154.5Q310 150 305.5 150Q310 150 310 145.5Z'/%3E%3Ccircle fill-opacity='0.8' cx='310' cy='150' r='1.08'/%3E%3Cpath fill-opacity='0.95' d='M180 323Q180 330 187 330Q180 330 180 337Q180 330 173 330Q180 330 180 323Z'/%3E%3Ccircle fill-opacity='0.95' cx='180' cy='330' r='1.68'/%3E%3Cpath fill-opacity='0.85' d='M420 395Q420 400 425 400Q420 400 420 405Q420 400 415 400Q420 400 420 395Z'/%3E%3Ccircle fill-opacity='0.85' cx='420' cy='400' r='1.2'/%3E%3Cpath fill-opacity='0.7' d='M250 36.5Q250 40 253.5 40Q250 40 250 43.5Q250 40 246.5 40Q250 40 250 36.5Z'/%3E%3Ccircle fill-opacity='0.7' cx='250' cy='40' r='0.84'/%3E%3Ccircle fill-opacity='0.7' cx='120' cy='210' r='1.1'/%3E%3Ccircle fill-opacity='0.6' cx='380' cy='270' r='0.9'/%3E%3Ccircle fill-opacity='0.7' cx='30' cy='420' r='1.2'/%3E%3Ccircle fill-opacity='0.6' cx='460' cy='60' r='0.9'/%3E%3C/svg%3E"),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='631' height='631'%3E%3Cpath fill-opacity='0.9' d='M500 114.5Q500 120 505.5 120Q500 120 500 125.5Q500 120 494.5 120Q500 120 500 114.5Z'/%3E%3Ccircle fill-opacity='0.9' cx='500' cy='120' r='1.32'/%3E%3Cpath fill-opacity='0.8' d='M140 516Q140 520 144 520Q140 520 140 524Q140 520 136 520Q140 520 140 516Z'/%3E%3Ccircle fill-opacity='0.8' cx='140' cy='520' r='0.96'/%3E%3Cpath fill-opacity='0.95' d='M350 353.5Q350 360 356.5 360Q350 360 350 366.5Q350 360 343.5 360Q350 360 350 353.5Z'/%3E%3Ccircle fill-opacity='0.95' cx='350' cy='360' r='1.56'/%3E%3Ccircle fill-opacity='0.6' cx='80' cy='100' r='1'/%3E%3Ccircle fill-opacity='0.65' cx='560' cy='480' r='1.1'/%3E%3Ccircle fill-opacity='0.6' cx='260' cy='230' r='0.9'/%3E%3C/svg%3E");
+        -webkit-mask-size:
+          487px 487px,
+          631px 631px;
+        mask-size:
+          487px 487px,
+          631px 631px;
+      }
+      .bg-deep::after {
+        background: rgb(var(--speck-rgb2));
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='557' height='557'%3E%3Cpath fill-opacity='0.9' d='M90 295Q90 300 95 300Q90 300 90 305Q90 300 85 300Q90 300 90 295Z'/%3E%3Ccircle fill-opacity='0.9' cx='90' cy='300' r='1.2'/%3E%3Cpath fill-opacity='0.95' d='M400 83.5Q400 90 406.5 90Q400 90 400 96.5Q400 90 393.5 90Q400 90 400 83.5Z'/%3E%3Ccircle fill-opacity='0.95' cx='400' cy='90' r='1.56'/%3E%3Cpath fill-opacity='0.8' d='M300 476Q300 480 304 480Q300 480 300 484Q300 480 296 480Q300 480 300 476Z'/%3E%3Ccircle fill-opacity='0.8' cx='300' cy='480' r='0.96'/%3E%3Ccircle fill-opacity='0.6' cx='200' cy='150' r='1'/%3E%3Ccircle fill-opacity='0.65' cx='480' cy='330' r='1'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='557' height='557'%3E%3Cpath fill-opacity='0.9' d='M90 295Q90 300 95 300Q90 300 90 305Q90 300 85 300Q90 300 90 295Z'/%3E%3Ccircle fill-opacity='0.9' cx='90' cy='300' r='1.2'/%3E%3Cpath fill-opacity='0.95' d='M400 83.5Q400 90 406.5 90Q400 90 400 96.5Q400 90 393.5 90Q400 90 400 83.5Z'/%3E%3Ccircle fill-opacity='0.95' cx='400' cy='90' r='1.56'/%3E%3Cpath fill-opacity='0.8' d='M300 476Q300 480 304 480Q300 480 300 484Q300 480 296 480Q300 480 300 476Z'/%3E%3Ccircle fill-opacity='0.8' cx='300' cy='480' r='0.96'/%3E%3Ccircle fill-opacity='0.6' cx='200' cy='150' r='1'/%3E%3Ccircle fill-opacity='0.65' cx='480' cy='330' r='1'/%3E%3C/svg%3E");
+        -webkit-mask-size: 557px 557px;
+        mask-size: 557px 557px;
+      }
+      @media print {
+        .bg-deep {
+          display: none;
+        }
+      }
+
+      /* A canvas behind the hero, which the script at the end draws a night sky on. */
+      .bg-net {
+        position: absolute;
+        pointer-events: none;
+        opacity: var(--sky-strength);
+        top: 0;
+        left: 0;
+        z-index: -1;
+        width: 100%;
+        -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+        mask-image: linear-gradient(to bottom, #000 55%, transparent);
       }
 
       /* ---------- top bar ---------- */
@@ -894,7 +984,8 @@ description: >-
 
       @media print {
         .cookie-banner,
-        .topbar {
+        .topbar,
+        .bg-net {
           display: none;
         }
         .reveal {
@@ -994,6 +1085,10 @@ description: >-
   </head>
 
   <body>
+    <!-- Decorative background: a canvas behind the hero for the night sky, and still specks and a soft glow behind the rest of the page. -->
+    <div class="bg-deep" aria-hidden="true"></div>
+    <canvas id="bgNet" class="bg-net" aria-hidden="true"></canvas>
+
     <header class="topbar" id="topbar">
       <nav class="topbar-inner" aria-label="Sections">
         <a class="brand" href="#top">whyjyj<span class="dot">.</span></a>
@@ -1608,6 +1703,417 @@ description: >-
             el.classList.add("reveal");
             revealer.observe(el);
           });
+        }
+
+        // Background: a canvas across the top of the page, drawn as a night sky (the "stars"
+        // scene below). Points drift slowly and the pointer lights a constellation among them.
+        // A second scene, "circuit", is kept as an alternative: open the page with ?bg=circuit
+        // to see it, or change the default in pickScene() to switch for good.
+        // The loop stops while the canvas is off screen or the tab is hidden; under reduced
+        // motion a single still frame is drawn instead.
+        var canvas = document.getElementById("bgNet");
+        var hero = document.querySelector(".hero");
+        if (canvas.getContext) {
+          var ctx = canvas.getContext("2d");
+          var LINK = 128; // the scale of distances at which points are joined
+          var PULL = 175; // pointer reach
+          var width = 0;
+          var height = 0;
+          var ink = "";
+          var ink2 = "";
+          var points = [];
+          var pointer = { x: 0, y: 0, on: false };
+          var onScreen = true;
+          var running = false;
+          var frame = 0;
+          var scenes = {};
+          var scene;
+
+          function readInk() {
+            var cs = getComputedStyle(root);
+            ink = cs.getPropertyValue("--net-rgb").trim();
+            ink2 = cs.getPropertyValue("--net-rgb2").trim();
+          }
+          function rgba(color, alpha) {
+            return "rgba(" + color + "," + Math.min(1, alpha).toFixed(3) + ")";
+          }
+          function dot(x, y, r, color, alpha) {
+            ctx.fillStyle = rgba(color, alpha);
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, 6.2832);
+            ctx.fill();
+          }
+          function line(x1, y1, x2, y2, color, alpha) {
+            ctx.strokeStyle = rgba(color, alpha);
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+          }
+          function gap(a, b) {
+            return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
+          }
+
+          // ----- shared by both scenes: the points and how they move -----
+          function scatter() {
+            // Phones get fewer points, and none large enough to sparkle: there is no pointer to
+            // play with there, and on a narrow screen the big stars land on the text.
+            var small = width < 640;
+            var count = small ? Math.max(10, Math.round((width * height) / 24000)) : Math.max(22, Math.min(84, Math.round((width * height) / 11000)));
+            points = [];
+            for (var i = 0; i < count; i++) {
+              var angle = Math.random() * Math.PI * 2;
+              var speed = 0.1 + Math.random() * 0.2;
+              var cx = Math.cos(angle) * speed;
+              var cy = Math.sin(angle) * speed;
+              // z is the star's size and brightness (1 largest); the circuit scene ignores it.
+              points.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: cx,
+                vy: cy,
+                cx: cx,
+                cy: cy,
+                near: 0,
+                z: 0.3 + Math.random() * (small ? 0.38 : 0.7),
+              });
+            }
+          }
+          var tug = 1; // how hard the pointer draws points in; the stars scene switches it off
+          function move() {
+            points.forEach(function (p) {
+              var want = 0;
+              if (pointer.on) {
+                var dx = pointer.x - p.x;
+                var dy = pointer.y - p.y;
+                var d = Math.sqrt(dx * dx + dy * dy) || 1;
+                if (d < PULL) {
+                  want = 1 - d / PULL;
+                  // Drawn in, but pushed back out of a small ring so points never pile on the pointer.
+                  var force = (d < 46 ? -0.05 : want * 0.045) * tug;
+                  p.vx += (dx / d) * force;
+                  p.vy += (dy / d) * force;
+                }
+              }
+              p.near += (want - p.near) * 0.12;
+              // Ease back to the point's own cruising velocity.
+              p.vx += (p.cx - p.vx) * 0.03;
+              p.vy += (p.cy - p.vy) * 0.03;
+              p.x += p.vx;
+              p.y += p.vy;
+              if (p.x < -20) p.x = width + 20;
+              else if (p.x > width + 20) p.x = -20;
+              if (p.y < -20) p.y = height + 20;
+              else if (p.y > height + 20) p.y = -20;
+            });
+          }
+          // ----- circuit (the alternative scene) -----
+          // Each point joins only its closest neighbours. Returns [i, j, distance] per pair, once each.
+          function closest(count, limit) {
+            var pairs = [];
+            var seen = {};
+            for (var i = 0; i < points.length; i++) {
+              var list = [];
+              for (var j = 0; j < points.length; j++) {
+                var d = j === i ? limit : gap(points[i], points[j]);
+                if (d < limit) list.push([j, d]);
+              }
+              list.sort(function (m, n) {
+                return m[1] - n[1];
+              });
+              for (var k = 0; k < Math.min(count, list.length); k++) {
+                var lo = Math.min(i, list[k][0]);
+                var hi = Math.max(i, list[k][0]);
+                if (seen[lo + "-" + hi]) continue;
+                seen[lo + "-" + hi] = true;
+                pairs.push([lo, hi, list[k][1]]);
+              }
+            }
+            return pairs;
+          }
+
+          // Square pads joined by traces that run straight and finish on a 45° diagonal.
+          function trace(x1, y1, x2, y2, flip, color, alpha) {
+            var dx = x2 - x1;
+            var dy = y2 - y1;
+            var run = Math.min(Math.abs(dx), Math.abs(dy));
+            var sx = dx < 0 ? -1 : 1;
+            var sy = dy < 0 ? -1 : 1;
+            ctx.strokeStyle = rgba(color, alpha);
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            // The corner: either the diagonal comes first, or the straight run does.
+            if (flip) ctx.lineTo(x1 + sx * run, y1 + sy * run);
+            else ctx.lineTo(x2 - sx * run, y2 - sy * run);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+          }
+          function pad(x, y, half, color, alpha) {
+            ctx.fillStyle = rgba(color, alpha);
+            ctx.fillRect(x - half, y - half, half * 2, half * 2);
+          }
+          scenes.circuit = {
+            advance: move,
+            paint: function () {
+              ctx.clearRect(0, 0, width, height);
+              ctx.lineWidth = 1;
+              ctx.lineJoin = "round";
+              var limit = LINK * 1.15;
+              closest(2, limit).forEach(function (pair) {
+                var a = points[pair[0]];
+                var b = points[pair[1]];
+                trace(a.x, a.y, b.x, b.y, (pair[0] + pair[1]) % 2 === 0, ink, (1 - pair[2] / limit) * (0.2 + 0.3 * Math.max(a.near, b.near)));
+              });
+              if (pointer.on) {
+                points.forEach(function (p, i) {
+                  if (p.near > 0.02) trace(pointer.x, pointer.y, p.x, p.y, i % 2 === 0, ink2, 0.4 * p.near);
+                });
+                pad(pointer.x, pointer.y, 2.2, ink2, 0.7);
+              }
+              points.forEach(function (p, i) {
+                var half = 1.6 + 0.9 * p.near;
+                pad(p.x, p.y, half, ink, 0.3 + 0.4 * p.near);
+                // Every fourth pad sits inside a larger outlined one.
+                if (i % 4 === 0) {
+                  ctx.strokeStyle = rgba(ink, 0.18 + 0.3 * p.near);
+                  ctx.strokeRect(p.x - half - 3, p.y - half - 3, half * 2 + 6, half * 2 + 6);
+                }
+              });
+            },
+          };
+
+          // ----- stars: a night sky rather than a net -----
+          // Fixed specks of dust behind, drifting stars of different sizes in front (the larger
+          // ones glow and sparkle), and almost no lines: a few faint figures among the brightest
+          // stars. The pointer does not pull the stars in. It lights a constellation instead: the
+          // stars around it are joined into one branching figure. Every line eases in and out
+          // rather than switching, so the figure reshapes gently as the pointer moves. Now and
+          // then a meteor crosses.
+          var dust = [];
+          var meteor = null;
+          var bonds = {}; // the lines, by star pair; each eases its own level toward what is wanted
+          function sprinkle() {
+            var count = width < 640 ? Math.round((width * height) / 9000) : Math.max(50, Math.min(170, Math.round((width * height) / 5200)));
+            dust = [];
+            bonds = {};
+            for (var i = 0; i < count; i++) {
+              dust.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: 0.4 + Math.random() * 0.7,
+                phase: Math.random() * 6.2832,
+                rate: 0.4 + Math.random(),
+              });
+            }
+          }
+          function bond(i, j, warm, level) {
+            var key = (i < j ? i + "-" + j : j + "-" + i) + (warm ? "w" : "");
+            if (!bonds[key]) bonds[key] = { a: i, b: j, warm: warm, level: 0 };
+            bonds[key].want = level;
+          }
+          scenes.stars = {
+            advance: function () {
+              tug = 0;
+              move();
+              tug = 1;
+              var key, i, j;
+              for (key in bonds) bonds[key].want = 0;
+
+              // Each of the brightest stars joins its nearest bright neighbour, faintly.
+              var limit = LINK * 1.3;
+              for (i = 0; i < points.length; i++) {
+                if (points[i].z < 0.66) continue;
+                var mate = -1;
+                var best = limit;
+                for (j = 0; j < points.length; j++) {
+                  var d = j === i || points[j].z < 0.66 ? limit : gap(points[i], points[j]);
+                  if (d < best) {
+                    best = d;
+                    mate = j;
+                  }
+                }
+                if (mate > -1) bond(i, mate, false, (1 - best / limit) * 0.2);
+              }
+
+              // The constellation under the pointer is the shortest set of lines that joins the
+              // stars around it. It depends on where the stars are, not on the pointer, so
+              // moving the pointer only adds or drops a star at the edge.
+              var out = [];
+              points.forEach(function (p, index) {
+                if (p.near > 0.05) out.push(index);
+              });
+              var inside = out.splice(0, 1);
+              while (out.length) {
+                var from = -1;
+                var pick = 0;
+                var shortest = Infinity;
+                for (i = 0; i < inside.length; i++) {
+                  for (j = 0; j < out.length; j++) {
+                    var span = gap(points[inside[i]], points[out[j]]);
+                    if (span < shortest) {
+                      shortest = span;
+                      from = inside[i];
+                      pick = j;
+                    }
+                  }
+                }
+                var to = out.splice(pick, 1)[0];
+                inside.push(to);
+                bond(from, to, true, 0.06 + 0.8 * Math.min(points[from].near, points[to].near));
+              }
+
+              for (key in bonds) {
+                var b = bonds[key];
+                b.level += (b.want - b.level) * 0.06;
+                if (!b.want && b.level < 0.01) delete bonds[key];
+              }
+
+              if (meteor) {
+                meteor.x += meteor.vx;
+                meteor.y += meteor.vy;
+                if (++meteor.age > meteor.life) meteor = null;
+              } else if (Math.random() < 0.0017) {
+                var side = Math.random() < 0.5 ? -1 : 1;
+                meteor = {
+                  x: width * (0.2 + Math.random() * 0.6),
+                  y: height * Math.random() * 0.35,
+                  vx: side * (5 + Math.random() * 2),
+                  vy: 2.4 + Math.random(),
+                  age: 0,
+                  life: 46,
+                };
+              }
+            },
+            paint: function (now) {
+              ctx.clearRect(0, 0, width, height);
+              var t = still.matches ? 0 : now * 0.001;
+              dust.forEach(function (d) {
+                dot(d.x, d.y, d.r, ink, 0.16 + 0.1 * (1 + Math.sin(t * d.rate + d.phase)));
+              });
+
+              ctx.lineWidth = 0.9;
+              for (var key in bonds) {
+                var b = bonds[key];
+                line(points[b.a].x, points[b.a].y, points[b.b].x, points[b.b].y, b.warm ? ink2 : ink, b.level);
+              }
+
+              ctx.lineWidth = 0.8;
+              points.forEach(function (p, k) {
+                var twinkle = 0.65 + 0.35 * Math.sin(t * 2 * (0.5 + p.z) + k * 1.7);
+                var size = 0.8 + 2.3 * p.z * p.z + 1.5 * p.near;
+                var alpha = (0.25 + 0.6 * p.z) * twinkle + 0.5 * p.near;
+                // Both of these rise gradually with the pointer: how far the star has turned
+                // to the second accent, and how much of its glow and sparkle shows.
+                var warm = Math.min(1, p.near * 2.2);
+                var glint = p.z > 0.72 ? 1 : Math.min(1, p.near * 2.5);
+                var ray = size * (2.2 + 1.3 * twinkle);
+                [
+                  [ink, 1 - warm],
+                  [ink2, warm],
+                ].forEach(function (coat) {
+                  var a = alpha * coat[1];
+                  if (a < 0.01) return;
+                  if (glint > 0.02) {
+                    dot(p.x, p.y, size * 3.2, coat[0], a * 0.1 * glint);
+                    line(p.x - ray, p.y, p.x + ray, p.y, coat[0], a * 0.55 * glint);
+                    line(p.x, p.y - ray, p.x, p.y + ray, coat[0], a * 0.55 * glint);
+                  }
+                  dot(p.x, p.y, size, coat[0], a);
+                });
+              });
+
+              if (meteor) {
+                var fade = Math.sin((Math.PI * meteor.age) / meteor.life) * 0.7;
+                var tailX = meteor.x - meteor.vx * 9;
+                var tailY = meteor.y - meteor.vy * 9;
+                var shade = ctx.createLinearGradient(tailX, tailY, meteor.x, meteor.y);
+                shade.addColorStop(0, rgba(ink, 0));
+                shade.addColorStop(1, rgba(ink, fade));
+                ctx.lineWidth = 1.2;
+                ctx.strokeStyle = shade;
+                ctx.beginPath();
+                ctx.moveTo(tailX, tailY);
+                ctx.lineTo(meteor.x, meteor.y);
+                ctx.stroke();
+              }
+            },
+          };
+
+          function pickScene() {
+            scene = scenes[new URLSearchParams(location.search).get("bg")] || scenes.stars;
+          }
+          function draw() {
+            scene.paint(performance.now());
+          }
+          function fit() {
+            var ratio = Math.min(window.devicePixelRatio || 1, 2);
+            width = root.clientWidth;
+            height = Math.max(420, Math.round(hero.getBoundingClientRect().bottom + window.scrollY + 130));
+            canvas.width = width * ratio;
+            canvas.height = height * ratio;
+            canvas.style.height = height + "px";
+            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            scatter();
+            sprinkle();
+          }
+          function loop(now) {
+            scene.advance(now);
+            scene.paint(now);
+            frame = requestAnimationFrame(loop);
+          }
+          function sync() {
+            var should = onScreen && !document.hidden && !still.matches;
+            if (should && !running) {
+              running = true;
+              frame = requestAnimationFrame(loop);
+            } else if (!should && running) {
+              running = false;
+              cancelAnimationFrame(frame);
+            }
+          }
+
+          readInk();
+          pickScene();
+          fit();
+          draw();
+
+          var refit;
+          window.addEventListener("resize", function () {
+            clearTimeout(refit);
+            refit = setTimeout(function () {
+              if (root.clientWidth === width) return;
+              fit();
+              draw();
+            }, 150);
+          });
+          // Mouse and pen only: on touch the pointer would stick wherever the last tap landed.
+          window.addEventListener(
+            "pointermove",
+            function (e) {
+              var y = e.clientY + window.scrollY;
+              pointer.on = e.pointerType !== "touch" && y < height;
+              pointer.x = e.clientX;
+              pointer.y = y;
+            },
+            { passive: true }
+          );
+          root.addEventListener("pointerleave", function () {
+            pointer.on = false;
+          });
+          document.addEventListener("visibilitychange", sync);
+          if (still.addEventListener) still.addEventListener("change", sync);
+          // The theme recolours the scene.
+          new MutationObserver(function () {
+            readInk();
+            if (!running) draw();
+          }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+          if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (entries) {
+              onScreen = entries[0].isIntersecting;
+              sync();
+            }).observe(canvas);
+          }
+          sync();
         }
       })();
     </script>
