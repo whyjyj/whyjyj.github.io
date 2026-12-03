@@ -30,7 +30,7 @@ description: >-
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}/" />
-    <meta property="og:title" content="Yoonjae Baek — POSTECH GSAI" />
+    <meta property="og:title" content="Yoonjae Baek (백윤재) — POSTECH GSAI" />
     <meta property="og:description" content="{{ page.description | strip }}" />
     <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/img/profile.jpg" />
     <meta name="twitter:card" content="summary" />
@@ -614,11 +614,11 @@ description: >-
       }
       /* Research questions read as quotes: a rule down the left edge in the second accent. Under
          the pointer the rule darkens and the quote becomes a box, with a border all round and a
-         fill. The list bleeds 14px to the right so the text still ends at the column edge. */
+         fill. The box stays inside the column, so its right edge meets the section rules. */
       .questions {
         display: grid;
         gap: 6px;
-        margin: 0 -14px 0 0;
+        margin: 0;
         padding: 0;
         list-style: none;
       }
