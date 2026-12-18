@@ -1,15 +1,17 @@
 <!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <meta name="robots" content="noindex"> <meta http-equiv="refresh" content="3; url=/"> <title>Page not found · Yoonjae Baek</title> <link rel="icon" href="data:,"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap"> <script>
-      try {
-        var t = localStorage.getItem("theme");
-        if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.dataset.theme = t;
-      } catch (e) {}
+      (function () {
+        var theme = "dark";
+        try {
+          if (localStorage.getItem("theme") === "light") theme = "light";
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+      })();
     </script> <style>
       :root {
-        --bg: #fbfaf7;
-        --text: #1c1c1e;
-        --muted: #6b6b70;
-        --accent: #2f6fdf;
+        --bg: #eff1f4;
+        --text: #1a1d24;
+        --muted: #5d6370;
+        --accent: #2a66d6;
       }
       :root[data-theme="dark"] {
         --bg: #0f1115;
