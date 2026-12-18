@@ -16,20 +16,22 @@ sitemap: false
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" />
-    <!-- Same palette as the home page; follows the theme the visitor picked there. -->
+    <!-- Same palette and default as the home page: dark unless the visitor picked light there. -->
     <script>
-      try {
-        var t = localStorage.getItem("theme");
-        if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.dataset.theme = t;
-      } catch (e) {}
+      (function () {
+        var theme = "dark";
+        try {
+          if (localStorage.getItem("theme") === "light") theme = "light";
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+      })();
     </script>
     <style>
       :root {
-        --bg: #fbfaf7;
-        --text: #1c1c1e;
-        --muted: #6b6b70;
-        --accent: #2f6fdf;
+        --bg: #eff1f4;
+        --text: #1a1d24;
+        --muted: #5d6370;
+        --accent: #2a66d6;
       }
       :root[data-theme="dark"] {
         --bg: #0f1115;

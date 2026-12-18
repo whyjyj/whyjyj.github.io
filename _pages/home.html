@@ -1561,6 +1561,16 @@ description: >-
             ink = cs.getPropertyValue("--net-rgb").trim();
             ink2 = cs.getPropertyValue("--net-rgb2").trim();
           }
+        // Escape closes it and hands focus back to the button; so does a click or tap outside the bar.
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && topbar.classList.contains("open")) {
+            setMenu(false);
+            menu.focus();
+          }
+        });
+        document.addEventListener("click", function (e) {
+          if (topbar.classList.contains("open") && !topbar.contains(e.target)) setMenu(false);
+        });
           function rgba(color, alpha) {
             return "rgba(" + color + "," + Math.min(1, alpha).toFixed(3) + ")";
           }
