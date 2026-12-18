@@ -71,7 +71,7 @@ cv:
           - Byung-kwan Lee
           - Suha Kwak
           - Jeany Son
-        journal: Under Review
+        journal: arXiv preprint
         date: 2026
 
       - title: "EventCoT: Event-centric Video Chain-of-thought for Reasoning Temporal Localization"
@@ -82,7 +82,7 @@ cv:
           - Inho Kim
           - Dongkeun Kim
           - Suha Kwak
-        journal: Under Review
+        journal: arXiv preprint
         date: 2026
 
       - title: Dual Path Semantic Segmentation with Locality Guidance Tokens
