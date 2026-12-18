@@ -828,6 +828,17 @@ description: >-
       .pub .actions button[aria-expanded="true"]::after {
         transform: none;
       }
+      /* An award the paper won, between the authors and the links; it jumps to its Honors row. */
+      .pub .award {
+        margin: -4px 0 10px;
+        font: 600 0.85rem var(--sans);
+      }
+      .pub .award a {
+        color: var(--text);
+      }
+      .pub .award a:hover {
+        color: var(--accent);
+      }
       .pub .abstract,
       .pub .bibtex {
         display: none;
@@ -1129,7 +1140,7 @@ description: >-
       <section class="section" id="publications">
         <h2><span class="num">03</span><span>Publications</span><span class="rule"></span></h2>
 
-        <article class="pub" id="pub-self-compensating-vla">
+        <article class="pub published" id="pub-self-compensating-vla">
           <a class="thumb-link" href="{{ '/assets/img/publication_preview/robostress.jpg' | relative_url }}" target="_blank" rel="noopener"
             ><img
               src="{{ '/assets/img/publication_preview/robostress-thumb.jpg' | relative_url }}"
@@ -1165,11 +1176,11 @@ description: >-
             percentage points on each arm, and the gains extend to objects not seen in the task demonstrations.
           </p>
           <pre class="bibtex">
-@article{lee2026taming,
-  title   = {Taming VLAs under Robot Execution Errors: Self-Compensation and Stress Testing},
-  author  = {Lee, Sohyun and Baek, Yoonjae and Won, Jaesang and Kim, Jinnyeong and Kang, Hyunwoo and Baek, Seung-Hwan and Laptev, Ivan and Kwak, Suha},
-  journal = {arXiv preprint arXiv:2609.37334},
-  year    = {2026}
+@inproceedings{lee2027taming,
+  title     = {Taming VLAs under Robot Execution Errors: Self-Compensation and Stress Testing},
+  author    = {Lee, Sohyun and Baek, Yoonjae and Won, Jaesang and Kim, Jinnyeong and Kang, Hyunwoo and Baek, Seung-Hwan and Laptev, Ivan and Kwak, Suha},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
 }
           </pre>
         </article>
@@ -1183,7 +1194,7 @@ description: >-
               class="thumb"
           /></a>
           <div>
-            <div class="venue">Under Review · 2026</div>
+            <div class="venue"><span class="accepted">ICLR</span> 2027</div>
             <h3>When to Switch: Reliable Action-Chunk Extension for Vision-Language-Action Models</h3>
             <p class="authors">
               Seonghoon Yu, Dongwon Kim, HyungRok Jung, <span class="me">Yoonjae Baek</span>, Byung-kwan Lee, Suha Kwak, Jeany Son
@@ -1194,6 +1205,7 @@ description: >-
               <button type="button" data-panel="abstract" aria-expanded="false">abstract</button>
               <button type="button" data-panel="bibtex" aria-expanded="false">bibtex</button>
             </div>
+            <p class="award"><a href="#honor-ksc-2026">Outstanding Paper Award, KSC 2026</a></p>
           </div>
           <p class="abstract">
             Vision-Language-Action (VLA) models serve as unified policies for robotic manipulation, yet their expensive inference forces robots to
@@ -1281,6 +1293,7 @@ description: >-
             model-agnostic framework that preserves locality throughout encoding and decoding. Our proposed Locality Guidance (LG) tokens play two
             roles: (i) guiding adjacent patches during encoding to enhance object-consistent attention and fine-grained representations, and (ii)
             serving as mask proposals in decoding to refine structural consistency. Our path mixing decoder integrates local details with global
+            <p class="award"><a href="#honor-ipiu-2026">Gold Prize, IPIU 2026</a></p>
             context without extra data or architectural changes. DPSeg consistently improves performance across various baselines and achieves
             promising results on various datasets.
           </p>
@@ -1396,7 +1409,7 @@ description: >-
         var email = document.getElementById("emailLink");
         email.href = "mailto:" + email.dataset.user + "@" + email.dataset.host;
 
-        // Flash whatever a news link jumps to, and the target of a link opened from elsewhere.
+        // Flash whatever a news or award link jumps to, and the target of a link opened from elsewhere.
         // Removing the class and forcing a reflow restarts the animation on a repeat click.
         function flash(id) {
           var el = id && document.getElementById(id);
@@ -1408,9 +1421,17 @@ description: >-
         document.addEventListener("animationend", function (e) {
           if (e.animationName.indexOf("landed") === 0) e.target.classList.remove("landed");
         });
-        document.querySelectorAll('.news a[href^="#"]').forEach(function (a) {
+        document.querySelectorAll('.news a[href^="#"], .pub .award a').forEach(function (a) {
           a.addEventListener("click", function () {
             flash(a.getAttribute("href").slice(1));
+          <li id="honor-ksc-2026">
+            <span class="ts">Dec 2026</span>
+            <span
+              ><strong>Outstanding Paper Award</strong>, Korea Software Congress <span class="nb">(KSC 2026)</span>
+              <span class="sub">Gyeongju, South Korea</span>
+              <span class="sub">Self-Compensating VLA</span></span
+            >
+          </li>
           });
         });
         flash(decodeURIComponent(location.hash.slice(1)));
@@ -1540,6 +1561,16 @@ description: >-
         // motion a single still frame is drawn instead.
         var canvas = document.getElementById("bgNet");
         var hero = document.querySelector(".hero");
+        // Escape closes it and hands focus back to the button; so does a click or tap outside the bar.
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && topbar.classList.contains("open")) {
+            setMenu(false);
+            menu.focus();
+          }
+        });
+        document.addEventListener("click", function (e) {
+          if (topbar.classList.contains("open") && !topbar.contains(e.target)) setMenu(false);
+        });
         if (canvas.getContext) {
           var ctx = canvas.getContext("2d");
           var LINK = 128; // the scale of distances at which points are joined
@@ -1561,16 +1592,6 @@ description: >-
             ink = cs.getPropertyValue("--net-rgb").trim();
             ink2 = cs.getPropertyValue("--net-rgb2").trim();
           }
-        // Escape closes it and hands focus back to the button; so does a click or tap outside the bar.
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && topbar.classList.contains("open")) {
-            setMenu(false);
-            menu.focus();
-          }
-        });
-        document.addEventListener("click", function (e) {
-          if (topbar.classList.contains("open") && !topbar.contains(e.target)) setMenu(false);
-        });
           function rgba(color, alpha) {
             return "rgba(" + color + "," + Math.min(1, alpha).toFixed(3) + ")";
           }
