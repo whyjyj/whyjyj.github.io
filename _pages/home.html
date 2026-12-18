@@ -675,6 +675,33 @@ description: >-
       .news strong {
         font-weight: 600;
       }
+      /* Older news is folded away until the "more" row at the end of the list is opened. The
+         script adds .folded, so without it every entry simply shows. */
+      .news.folded .older {
+        display: none;
+      }
+      .news button {
+        padding: 1px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text);
+        font: 0.78rem var(--mono);
+        cursor: pointer;
+      }
+      .news button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .news button::after {
+        content: "\25BE";
+        display: inline-block;
+        margin-left: 5px;
+        transition: transform 0.15s;
+      }
+      .news button[aria-expanded="true"]::after {
+        transform: rotate(180deg);
+      }
       /* Second lines under an honor: the place, a note. */
       .news .sub {
         display: block;
@@ -760,8 +787,9 @@ description: >-
         object-fit: contain;
         background: #fff;
       }
-      /* Preprints read in muted grey; a published paper gets its venue in the accent and an accent
-         rule down the card's left edge, so it stands out without a badge. */
+      /* Preprints read in muted grey. A published paper gets its venue in a filled accent badge,
+         so a four-letter name carries as much weight as a long one, and an accent rule down the
+         card's left edge. The badge is not a link, so its corners are squarer than the pills'. */
       .pub .venue {
         font: 600 0.72rem var(--mono);
         color: var(--muted);
@@ -769,7 +797,17 @@ description: >-
         letter-spacing: 0.04em;
       }
       .pub .venue .accepted {
+        display: inline-block;
+        margin-right: 4px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        background: var(--accent-soft);
         color: var(--accent);
+        font-size: 0.74rem;
+        letter-spacing: 0.06em;
+      }
+      .pub .venue:has(.accepted) + h3 {
+        margin-top: 7px;
       }
       .pub.published {
         border-left: 3px solid var(--accent);
@@ -789,6 +827,17 @@ description: >-
         font-weight: 600;
         text-decoration: underline;
         text-underline-offset: 3px;
+      }
+      /* An award the paper won, between the authors and the links; it jumps to its Honors row. */
+      .pub .award {
+        margin: -4px 0 10px;
+        font: 600 0.85rem var(--sans);
+      }
+      .pub .award a {
+        color: var(--text);
+      }
+      .pub .award a:hover {
+        color: var(--accent);
       }
       .pub .actions {
         display: flex;
@@ -827,17 +876,6 @@ description: >-
       }
       .pub .actions button[aria-expanded="true"]::after {
         transform: none;
-      }
-      /* An award the paper won, between the authors and the links; it jumps to its Honors row. */
-      .pub .award {
-        margin: -4px 0 10px;
-        font: 600 0.85rem var(--sans);
-      }
-      .pub .award a {
-        color: var(--text);
-      }
-      .pub .award a:hover {
-        color: var(--accent);
       }
       .pub .abstract,
       .pub .bibtex {
@@ -894,6 +932,12 @@ description: >-
         .reveal {
           opacity: 1;
           transform: none;
+        }
+        .news.folded .older {
+          display: grid;
+        }
+        .news .more-row {
+          display: none;
         }
       }
 
@@ -1125,15 +1169,21 @@ description: >-
 
       <section class="section" id="news">
         <h2><span class="num">02</span><span>News</span><span class="rule"></span></h2>
-        <!-- Rendered from _news/, newest first. Add a file there to add an entry. -->
-        <ul class="news">
+        <!-- Rendered from _news/, newest first. Add a file there to add an entry. The newest four
+             show; the script folds the rest away behind the "more" row at the end. -->
+        <ul class="news" id="newsList">
           {%- assign news = site.news | sort: "date" | reverse %} {%- for item in news %} {%- assign msg = item.content | strip | remove: page.p_open
-          | remove: page.p_close %}
-          <li>
+          | remove: page.p_close %} {%- assign fold = "" %} {%- if forloop.index > 4 %} {%- assign fold = "older" %} {%- endif %}
+          <li class="{{ fold }}">
             <span class="ts">{{ item.date | date: "%b %Y" }}</span>
             <span>{{ msg }}</span>
           </li>
-          {%- endfor %}
+          {%- endfor %} {%- if news.size > 4 %}
+          <li class="more-row" id="newsMoreRow" hidden>
+            <span></span>
+            <span><button type="button" id="newsMore" aria-expanded="false" aria-controls="newsList">more</button></span>
+          </li>
+          {%- endif %}
         </ul>
       </section>
 
@@ -1149,12 +1199,13 @@ description: >-
               class="thumb"
           /></a>
           <div>
-            <div class="venue">Under Review · 2026</div>
+            <div class="venue"><span class="accepted">ICLR</span> 2027</div>
             <h3>Taming VLAs under Robot Execution Errors: Self-Compensation and Stress Testing</h3>
             <p class="authors">
               Sohyun Lee*, <span class="me">Yoonjae Baek</span>*, Jaesang Won, Jinnyeong Kim, Hyunwoo Kang, Seung-Hwan Baek, Ivan Laptev, Suha Kwak
               <br />(*equal contribution)
             </p>
+            <p class="award"><a href="#honor-ksc-2026">Outstanding Paper Award, KSC 2026</a></p>
             <div class="actions">
               <a href="https://arxiv.org/abs/2609.37334" target="_blank" rel="noopener">arXiv</a>
               <a href="https://arxiv.org/pdf/2609.37334" target="_blank" rel="noopener">pdf</a>
@@ -1194,7 +1245,7 @@ description: >-
               class="thumb"
           /></a>
           <div>
-            <div class="venue"><span class="accepted">ICLR</span> 2027</div>
+            <div class="venue">Under Review · 2026</div>
             <h3>When to Switch: Reliable Action-Chunk Extension for Vision-Language-Action Models</h3>
             <p class="authors">
               Seonghoon Yu, Dongwon Kim, HyungRok Jung, <span class="me">Yoonjae Baek</span>, Byung-kwan Lee, Suha Kwak, Jeany Son
@@ -1205,7 +1256,6 @@ description: >-
               <button type="button" data-panel="abstract" aria-expanded="false">abstract</button>
               <button type="button" data-panel="bibtex" aria-expanded="false">bibtex</button>
             </div>
-            <p class="award"><a href="#honor-ksc-2026">Outstanding Paper Award, KSC 2026</a></p>
           </div>
           <p class="abstract">
             Vision-Language-Action (VLA) models serve as unified policies for robotic manipulation, yet their expensive inference forces robots to
@@ -1243,6 +1293,7 @@ description: >-
             <div class="venue">Under Review · 2026</div>
             <h3>EventCoT: Event-centric Video Chain-of-thought for Reasoning Temporal Localization</h3>
             <p class="authors">Youngkil Song, <span class="me">Yoonjae Baek</span>, Dongwon Kim, Inho Kim, Dongkeun Kim, Suha Kwak</p>
+            <p class="award"><a href="#honor-ipiu-2026">Gold Prize, IPIU 2026</a></p>
             <div class="actions">
               <a href="https://arxiv.org/abs/2607.04872" target="_blank" rel="noopener">arXiv</a>
               <a href="https://arxiv.org/pdf/2607.04872" target="_blank" rel="noopener">pdf</a>
@@ -1275,7 +1326,7 @@ description: >-
             ><img src="{{ '/assets/img/publication_preview/dpseg-thumb.jpg' | relative_url }}" loading="lazy" alt="DPSeg teaser" class="thumb"
           /></a>
           <div>
-            <div class="venue"><span class="accepted">Neurocomputing</span> · 2026</div>
+            <div class="venue"><span class="accepted">Neurocomputing</span> 2026</div>
             <h3>Dual Path Semantic Segmentation with Locality Guidance Tokens</h3>
             <p class="authors">
               Jaeik Kim, <span class="me">Yoonjae Baek</span>, Aecheon Jung, Hongyeob Kim, Soyun Choi, Youngeun Kim, Jaeyoung Do, Sungeun Hong
@@ -1293,7 +1344,6 @@ description: >-
             model-agnostic framework that preserves locality throughout encoding and decoding. Our proposed Locality Guidance (LG) tokens play two
             roles: (i) guiding adjacent patches during encoding to enhance object-consistent attention and fine-grained representations, and (ii)
             serving as mask proposals in decoding to refine structural consistency. Our path mixing decoder integrates local details with global
-            <p class="award"><a href="#honor-ipiu-2026">Gold Prize, IPIU 2026</a></p>
             context without extra data or architectural changes. DPSeg consistently improves performance across various baselines and achieves
             promising results on various datasets.
           </p>
@@ -1374,6 +1424,14 @@ description: >-
       <section class="section" id="honors">
         <h2><span class="num">06</span><span>Honors &amp; Service</span><span class="rule"></span></h2>
         <ul class="news">
+          <li id="honor-ksc-2026">
+            <span class="ts">Dec 2026</span>
+            <span
+              ><strong>Outstanding Paper Award</strong>, Korea Software Congress <span class="nb">(KSC 2026)</span>
+              <span class="sub">Gyeongju, South Korea</span>
+              <span class="sub">Self-Compensating VLA</span></span
+            >
+          </li>
           <li id="honor-ipiu-2026">
             <span class="ts">Feb 2026</span>
             <span
@@ -1424,14 +1482,6 @@ description: >-
         document.querySelectorAll('.news a[href^="#"], .pub .award a').forEach(function (a) {
           a.addEventListener("click", function () {
             flash(a.getAttribute("href").slice(1));
-          <li id="honor-ksc-2026">
-            <span class="ts">Dec 2026</span>
-            <span
-              ><strong>Outstanding Paper Award</strong>, Korea Software Congress <span class="nb">(KSC 2026)</span>
-              <span class="sub">Gyeongju, South Korea</span>
-              <span class="sub">Self-Compensating VLA</span></span
-            >
-          </li>
           });
         });
         flash(decodeURIComponent(location.hash.slice(1)));
@@ -1471,6 +1521,19 @@ description: >-
           markActive();
         }
 
+        // News: fold the older entries away; the "more" row at the end of the list opens them.
+        var newsList = document.getElementById("newsList");
+        var newsMore = document.getElementById("newsMore");
+        if (newsMore) {
+          newsList.classList.add("folded");
+          document.getElementById("newsMoreRow").hidden = false;
+          newsMore.addEventListener("click", function () {
+            var open = newsList.classList.toggle("folded") === false;
+            newsMore.setAttribute("aria-expanded", String(open));
+            newsMore.textContent = open ? "less" : "more";
+          });
+        }
+
         // Abstract and BibTeX share the space under a paper, so opening one closes the other.
         document.querySelectorAll("[data-panel]").forEach(function (btn) {
           btn.addEventListener("click", function () {
@@ -1497,6 +1560,16 @@ description: >-
           a.addEventListener("click", function () {
             setMenu(false);
           });
+        });
+        // Escape closes it and hands focus back to the button; so does a click or tap outside the bar.
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && topbar.classList.contains("open")) {
+            setMenu(false);
+            menu.focus();
+          }
+        });
+        document.addEventListener("click", function (e) {
+          if (topbar.classList.contains("open") && !topbar.contains(e.target)) setMenu(false);
         });
 
         // Typed line: hold a phrase, erase it, type the next. Left as static text under reduced motion.
@@ -1561,16 +1634,6 @@ description: >-
         // motion a single still frame is drawn instead.
         var canvas = document.getElementById("bgNet");
         var hero = document.querySelector(".hero");
-        // Escape closes it and hands focus back to the button; so does a click or tap outside the bar.
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && topbar.classList.contains("open")) {
-            setMenu(false);
-            menu.focus();
-          }
-        });
-        document.addEventListener("click", function (e) {
-          if (topbar.classList.contains("open") && !topbar.contains(e.target)) setMenu(false);
-        });
         if (canvas.getContext) {
           var ctx = canvas.getContext("2d");
           var LINK = 128; // the scale of distances at which points are joined
