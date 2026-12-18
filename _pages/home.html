@@ -6,8 +6,8 @@ title: Yoonjae Baek
 p_open: "<p>"
 p_close: "</p>"
 description: >-
-  Yoonjae Baek (백윤재) — M.S. student at POSTECH GSAI in the Computer Vision Lab, working on Embodied AI,
-  Vision-Language-Action models, and video understanding.
+  Yoonjae Baek (백윤재) — M.S. student at POSTECH GSAI in the Computer Vision Lab, working on embodied AI:
+  agentic robotics, Vision-Language-Action models, world models, and video understanding.
 ---
 
 <!doctype html>
@@ -68,7 +68,14 @@ description: >-
             "description": "{{ page.description | strip }}",
             "jobTitle": "M.S. Student",
             "affiliation": { "@type": "CollegeOrUniversity", "name": "POSTECH", "url": "https://www.postech.ac.kr/" },
-            "knowsAbout": ["Embodied AI", "Vision-Language-Action models", "Video understanding", "Computer vision"],
+            "knowsAbout": [
+              "Embodied AI",
+              "Agentic robotics",
+              "Vision-Language-Action models",
+              "World models",
+              "Video understanding",
+              "Computer vision"
+            ],
             "sameAs": [
               "https://github.com/{{ site.data.socials.github_username }}",
               "https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}",
@@ -1067,12 +1074,12 @@ description: >-
       <header class="hero">
         <img src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="Yoonjae Baek" class="photo" />
         <div>
-          <p class="eyebrow" aria-label="Embodied AI, Vision-Language-Action Models, World Models with Reasoning, Video Understanding">
+          <p class="eyebrow" aria-label="Embodied AI, Agentic Robotics, Vision-Language-Action Models, World Models, Video Understanding">
             <span class="prompt" aria-hidden="true">&gt;</span
             ><span
               id="typed"
               aria-hidden="true"
-              data-phrases="Embodied AI|Vision-Language-Action Models|World Models with Reasoning|Video Understanding"
+              data-phrases="Embodied AI|Agentic Robotics|Vision-Language-Action Models|World Models|Video Understanding"
               >Embodied AI</span
             ><span class="caret" aria-hidden="true"></span>
           </p>
@@ -1156,13 +1163,19 @@ description: >-
           >.
         </p>
         <p>
-          My research lies in embodied AI and computer vision. I am particularly interested in combining world models with the reasoning and knowledge
-          of LLMs, so that embodied agents can anticipate the long-horizon consequences of their actions and know when to trust their own predictions.
+          My research lies in embodied AI and computer vision. So far, I have worked on reliable action execution for vision-language-action models
+          (<a href="#pub-race">RACE</a>, <a href="#pub-self-compensating-vla">Self-Compensating VLA</a>) and on step-by-step reasoning over video (<a
+            href="#pub-eventcot"
+            >EventCoT</a
+          >). Building on this, I am now interested in agentic robots that plan, act, and recover over long horizons, and in particular in combining
+          world models with the reasoning and knowledge of LLMs so that such agents can anticipate the consequences of their actions and know when to
+          trust their own predictions.
         </p>
         <h3 class="tags-label">Research Interests</h3>
         <ul class="tags">
+          <li>Agentic Robotics</li>
           <li>Vision-Language-Action Models</li>
-          <li>World Models with Reasoning</li>
+          <li>World Models</li>
           <li>Video Understanding</li>
         </ul>
       </section>
@@ -1467,7 +1480,7 @@ description: >-
         var email = document.getElementById("emailLink");
         email.href = "mailto:" + email.dataset.user + "@" + email.dataset.host;
 
-        // Flash whatever a news or award link jumps to, and the target of a link opened from elsewhere.
+        // Flash whatever a news, award or About link jumps to, and the target of a link opened from elsewhere.
         // Removing the class and forcing a reflow restarts the animation on a repeat click.
         function flash(id) {
           var el = id && document.getElementById(id);
@@ -1479,7 +1492,7 @@ description: >-
         document.addEventListener("animationend", function (e) {
           if (e.animationName.indexOf("landed") === 0) e.target.classList.remove("landed");
         });
-        document.querySelectorAll('.news a[href^="#"], .pub .award a').forEach(function (a) {
+        document.querySelectorAll('.news a[href^="#"], .pub .award a, #about a[href^="#pub-"]').forEach(function (a) {
           a.addEventListener("click", function () {
             flash(a.getAttribute("href").slice(1));
           });

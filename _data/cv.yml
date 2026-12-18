@@ -5,7 +5,7 @@ cv:
   website: https://whyjyj.github.io
   location: Pohang, South Korea
   image: ""
-  summary: M.S. student in the Graduate School of Artificial Intelligence at POSTECH, working in the Computer Vision Lab under Prof. Suha Kwak on Embodied AI, Vision-Language-Action models, and video understanding.
+  summary: "M.S. student in the Graduate School of Artificial Intelligence at POSTECH, working in the Computer Vision Lab under Prof. Suha Kwak on embodied AI: agentic robotics, Vision-Language-Action models, world models, and video understanding."
 
   social_networks:
     - network: GitHub
@@ -136,4 +136,4 @@ cv:
     Interests:
       - name: Research Interests
         icon: fa-solid fa-tag
-        keywords: "Embodied AI, Vision-Language-Action Models, Real-World Deployment, Video Understanding"
+        keywords: "Embodied AI, Agentic Robotics, Vision-Language-Action Models, World Models, Video Understanding"
