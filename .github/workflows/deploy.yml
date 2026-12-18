@@ -102,6 +102,17 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      # The home and 404 pages use no theme layout and load nothing from these folders, but the
+      # theme and plugin gems copy them into every build. `exclude:` in _config.yml does not reach
+      # gem-owned files, so they are removed here. Drop this step before adding a page that uses
+      # an al-folio layout (a blog post, for example), or that page will render unstyled.
+      - name: Drop unused theme assets 🧹
+        run: |
+          rm -rf _site/assets/js _site/assets/css _site/assets/tailwind _site/assets/al_*
+          if grep -rlE '(src|href)="[^"]*assets/(js|css|tailwind|al_[a-z_]+)/' _site --include='*.html'; then
+            echo "A page still references a removed theme asset." >&2
+            exit 1
+          fi
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4

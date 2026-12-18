@@ -104,8 +104,8 @@ description: >-
       })();
     </script>
 
-    <!-- Styles live inline on purpose: deploy.yml runs PurgeCSS over _site/assets/css/, and it
-         would strip the [data-theme] selectors because the attribute is only set at runtime. -->
+    <!-- Styles live inline on purpose: the page uses no theme layout, and deploy.yml removes the
+         theme's own stylesheets from the build. -->
     <style>
       /* A muted grey-blue page (near black in the dark theme), blue links, and a violet second accent. */
       :root {
