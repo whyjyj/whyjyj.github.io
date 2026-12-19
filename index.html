@@ -16,7 +16,7 @@
             "url": "https://whyjyj.github.io/",
             "name": "Yoonjae Baek (백윤재) — POSTECH GSAI",
             "isPartOf": { "@id": "https://whyjyj.github.io/#website" },
-            "dateModified": "2026-12-18T03:52:24+00:00",
+            "dateModified": "2026-12-19T17:20:11+00:00",
             "mainEntity": { "@id": "https://whyjyj.github.io/#person" }
           },
           {
@@ -717,6 +717,9 @@
       /* The figures are drawn on white, so they keep a white backing in dark mode too. */
       .pub .thumb-link {
         display: block;
+        /* Centred against the text beside it, so a card with more lines (an award, a venue
+           badge) does not leave the figure hanging at the top. */
+        align-self: center;
         overflow: hidden;
         background: #fff;
         border: 1px solid var(--line);
