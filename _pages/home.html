@@ -775,6 +775,9 @@ description: >-
       /* The figures are drawn on white, so they keep a white backing in dark mode too. */
       .pub .thumb-link {
         display: block;
+        /* Centred against the text beside it, so a card with more lines (an award, a venue
+           badge) does not leave the figure hanging at the top. */
+        align-self: center;
         overflow: hidden;
         background: #fff;
         border: 1px solid var(--line);
