@@ -123,10 +123,6 @@ description: >-
         --line: #dcdfe5;
         --accent: #2a66d6;
         --accent-soft: rgba(42, 102, 214, 0.1);
-        /* Second accent, used only for the interest chips and the question tiles: a violet
-           that sits beside the link blue without being mistaken for it. */
-        --accent2: #6d4fd6;
-        --accent2-soft: rgba(109, 79, 214, 0.1);
         --card: rgba(255, 255, 255, 0.78);
         --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
         --sans: "Inter", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
@@ -135,13 +131,12 @@ description: >-
         /* The night-sky canvas reads these two rgb triplets. */
         --net-rgb: 42, 102, 214;
         --net-rgb2: 109, 79, 214;
-        /* The still stars further down, and how strongly they and the glow show. A pale page
-           needs deeper colours and a stronger glow than a dark one for the same effect. The
-           animated sky is held back slightly instead: at full strength it glares. */
+        /* The still stars further down, and how strongly they show: only just. A pale page
+           needs deeper colours than a dark one for the same effect. The animated sky is held
+           back slightly instead: at full strength it glares. */
         --speck-rgb: 62, 92, 170;
         --speck-rgb2: 104, 78, 190;
-        --speck-strength: 0.5;
-        --glow-gain: 2.2;
+        --speck-strength: 0.2;
         --sky-strength: 0.88;
         /* The tint the page background fades from, at the very top. */
         --bg-top: #dfe5ee;
@@ -157,15 +152,12 @@ description: >-
         --line: #262a33;
         --accent: #7aa7ff;
         --accent-soft: rgba(122, 167, 255, 0.12);
-        --accent2: #b9a8ff;
-        --accent2-soft: rgba(185, 168, 255, 0.14);
         --card: rgba(22, 26, 34, 0.72);
         --net-rgb: 122, 167, 255;
         --net-rgb2: 185, 168, 255;
         --speck-rgb: 122, 167, 255;
         --speck-rgb2: 185, 168, 255;
-        --speck-strength: 0.42;
-        --glow-gain: 1;
+        --speck-strength: 0.18;
         --sky-strength: 1;
         --bg-top: #151f35;
         --bar-bg: rgba(15, 17, 21, 0.8);
@@ -188,15 +180,8 @@ description: >-
       }
       body {
         /* Positioned so the layer of still stars can span the whole page rather than one
-           viewport. The background is a soft glow below the hero: large patches of the two
-           accents, alternating sides down the page. Being positioned, <body> paints it over the
-           star layers and the veil behind the text, so the veil dims the stars but not the glow. */
+           viewport. */
         position: relative;
-        background:
-          radial-gradient(620px 440px at 100% 22%, rgba(var(--net-rgb), calc(0.11 * var(--glow-gain))), transparent 70%),
-          radial-gradient(580px 480px at 0% 45%, rgba(var(--net-rgb2), calc(0.1 * var(--glow-gain))), transparent 70%),
-          radial-gradient(660px 460px at 100% 70%, rgba(var(--net-rgb), calc(0.1 * var(--glow-gain))), transparent 70%),
-          radial-gradient(560px 420px at 8% 95%, rgba(var(--net-rgb2), calc(0.09 * var(--glow-gain))), transparent 70%);
         margin: 0;
         color: var(--text);
         font: 1rem/1.7 var(--sans);
@@ -225,8 +210,7 @@ description: >-
       }
       /* A veil of the page colour behind the text column, so the still stars further down show
          only faintly where there is text to read and a little more clearly in the margins. It fades
-         in below the hero, leaving the animated sky alone, and its edges are soft. The glow is
-         painted over it (see <body>), so it does not show as a panel. */
+         in below the hero, leaving the animated sky alone, and its edges are soft. */
       .container::before {
         content: "";
         position: absolute;
@@ -283,9 +267,6 @@ description: >-
         mask-size: 557px 557px;
       }
       @media print {
-        body {
-          background: none;
-        }
         .bg-deep {
           display: none;
         }
@@ -575,28 +556,6 @@ description: >-
       .section p {
         margin: 0 0 12px;
       }
-      /* Interest chips close the About section. They are not links, so they take the second
-         accent rather than the link blue, and square corners set them apart from the round pills. */
-      .tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-      .tags li {
-        padding: 3px 11px;
-        border-radius: 6px;
-        background: var(--accent2-soft);
-        color: var(--accent2);
-        font: 500 0.82rem var(--sans);
-      }
-      .tags-label {
-        margin: 26px 0 10px;
-        font: 600 0.95rem var(--sans);
-        color: var(--muted);
-      }
 
       /* ---------- experience and education: timelines ---------- */
       /* A rail down the left with a ring per entry; the ring fills on hover. */
@@ -605,6 +564,8 @@ description: >-
         margin: 0;
         padding: 0 0 0 26px;
         list-style: none;
+        /* Same size as the News and Honors lists. */
+        font-size: 0.95rem;
       }
       .timeline::before {
         content: "";
@@ -623,11 +584,12 @@ description: >-
       .timeline li::before {
         content: "";
         position: absolute;
-        left: -26px;
-        top: 15px;
-        width: 12px;
-        height: 12px;
-        border: 2px solid var(--accent);
+        box-sizing: border-box;
+        left: -25px;
+        top: 16px;
+        width: 10px;
+        height: 10px;
+        border: 1.5px solid var(--accent);
         border-radius: 50%;
         background: var(--bg);
         transition: background-color 0.2s;
@@ -643,7 +605,7 @@ description: >-
       }
       .timeline h3 {
         margin: 0;
-        font: 600 1.05rem/1.45 var(--sans);
+        font: 600 1rem/1.45 var(--sans);
       }
       .timeline .ts {
         flex: none;
@@ -653,10 +615,6 @@ description: >-
       }
       .timeline p {
         margin: 0;
-      }
-      .timeline .meta {
-        color: var(--muted);
-        font-size: 0.92em;
       }
 
       /* News and Honors: a month on the left, the text on the right. The list bleeds 10px past the
@@ -776,7 +734,7 @@ description: >-
       .pub .thumb-link {
         display: block;
         /* Centred against the text beside it, so a card with more lines (an award, a venue
-           badge) does not leave the figure hanging at the top. */
+           line) does not leave the figure hanging at the top. */
         align-self: center;
         overflow: hidden;
         background: #fff;
@@ -797,33 +755,12 @@ description: >-
         object-fit: contain;
         background: #fff;
       }
-      /* Preprints read in muted grey. A published paper gets its venue in a filled accent badge,
-         so a four-letter name carries as much weight as a long one, and an accent rule down the
-         card's left edge. The badge is not a link, so its corners are squarer than the pills'. */
-      .pub .venue {
-        font: 600 0.72rem var(--mono);
-        color: var(--muted);
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-      }
-      .pub .venue .accepted {
-        display: inline-block;
-        margin-right: 4px;
-        padding: 2px 8px;
-        border-radius: 4px;
-        background: var(--accent-soft);
-        color: var(--accent);
-        font-size: 0.74rem;
-        letter-spacing: 0.06em;
-      }
-      .pub .venue:has(.accepted) + h3 {
-        margin-top: 7px;
-      }
+      /* A published paper has an accent rule down the card's left edge. */
       .pub.published {
         border-left: 3px solid var(--accent);
       }
       .pub h3 {
-        margin: 4px 0 6px;
+        margin: 0 0 6px;
         font: 600 1.02rem/1.4 var(--sans);
       }
       .pub .authors {
@@ -838,9 +775,19 @@ description: >-
         text-decoration: underline;
         text-underline-offset: 3px;
       }
-      /* An award the paper won, between the authors and the links; it jumps to its Honors row. */
-      .pub .award {
+      /* Where the paper appeared, spelled out under the authors: grey for a preprint, the text
+         colour once it is published. */
+      .pub .venue {
         margin: -4px 0 10px;
+        font: italic 400 0.9rem var(--sans);
+        color: var(--muted);
+      }
+      .pub.published .venue {
+        color: var(--text);
+      }
+      /* An award the paper won, between the venue and the links; it jumps to its Honors row. */
+      .pub .award {
+        margin: -6px 0 10px;
         font: 600 0.85rem var(--sans);
       }
       .pub .award a {
@@ -1042,7 +989,7 @@ description: >-
   </head>
 
   <body>
-    <!-- Decorative background: a canvas behind the hero for the night sky, and still specks and a soft glow behind the rest of the page. -->
+    <!-- Decorative background: a canvas behind the hero for the night sky, and a few faint still specks behind the rest of the page. -->
     <div class="bg-deep" aria-hidden="true"></div>
     <canvas id="bgNet" class="bg-net" aria-hidden="true"></canvas>
 
@@ -1077,13 +1024,9 @@ description: >-
       <header class="hero">
         <img src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="Yoonjae Baek" class="photo" />
         <div>
-          <p class="eyebrow" aria-label="Embodied AI, Agentic Robotics, Vision-Language-Action Models, World Models, Video Understanding">
+          <p class="eyebrow" aria-label="Embodied AI, Agentic Robotics, World Models">
             <span class="prompt" aria-hidden="true">&gt;</span
-            ><span
-              id="typed"
-              aria-hidden="true"
-              data-phrases="Embodied AI|Agentic Robotics|Vision-Language-Action Models|World Models|Video Understanding"
-              >Embodied AI</span
+            ><span id="typed" aria-hidden="true" data-phrases="Embodied AI|Agentic Robotics|World Models">Embodied AI</span
             ><span class="caret" aria-hidden="true"></span>
           </p>
           <h1 class="name">Yoonjae Baek<span class="dot">.</span><span class="hangul">백윤재</span></h1>
@@ -1154,33 +1097,20 @@ description: >-
       <section class="section" id="about">
         <h2><span class="num">01</span><span>About</span><span class="rule"></span></h2>
         <p>
-          I'm a Master's student in the
-          <a href="https://ai.postech.ac.kr/" target="_blank" rel="noopener">Graduate School of Artificial Intelligence</a> at
-          <a href="https://www.postech.ac.kr/eng/" target="_blank" rel="noopener">POSTECH</a>, working in the
+          I'm a Master's student in the Graduate School of Artificial Intelligence at POSTECH, working in the
           <a href="https://cvlab.postech.ac.kr" target="_blank" rel="noopener">Computer Vision Lab</a> under the supervision of
           <span class="nb">Prof. <a href="https://suhakwak.github.io" target="_blank" rel="noopener">Suha Kwak</a></span
-          >. Before that, I received my B.S. in Computer Education from
-          <a href="https://www.skku.edu/" target="_blank" rel="noopener">Sungkyunkwan University</a>, where I was an undergraduate research intern at
-          the <a href="https://aim.skku.edu/" target="_blank" rel="noopener">AI &amp; Media (AIM) Lab</a>, advised by
-          <span class="nb">Prof. <a href="https://www.csehong.com/" target="_blank" rel="noopener">Sungeun Hong</a></span
           >.
         </p>
         <p>
           My research lies in embodied AI and computer vision. So far, I have worked on reliable action execution for vision-language-action models
-          (<a href="#pub-race">RACE</a>, <a href="#pub-self-compensating-vla">Self-Compensating VLA</a>) and on step-by-step reasoning over video (<a
+          (<a href="#pub-self-compensating-vla">Self-Compensating VLA</a>, <a href="#pub-race">RACE</a>) and on step-by-step reasoning over video (<a
             href="#pub-eventcot"
             >EventCoT</a
           >). Building on this, I am now interested in agentic robots that plan, act, and recover over long horizons, and in particular in combining
           world models with the reasoning and knowledge of LLMs so that such agents can anticipate the consequences of their actions and know when to
           trust their own predictions.
         </p>
-        <h3 class="tags-label">Research Interests</h3>
-        <ul class="tags">
-          <li>Agentic Robotics</li>
-          <li>Vision-Language-Action Models</li>
-          <li>World Models</li>
-          <li>Video Understanding</li>
-        </ul>
       </section>
 
       <section class="section" id="news">
@@ -1215,12 +1145,12 @@ description: >-
               class="thumb"
           /></a>
           <div>
-            <div class="venue"><span class="accepted">ICLR</span> 2027</div>
             <h3>Taming VLAs under Robot Execution Errors: Self-Compensation and Stress Testing</h3>
             <p class="authors">
               Sohyun Lee*, <span class="me">Yoonjae Baek</span>*, Jaesang Won, Jinnyeong Kim, Hyunwoo Kang, Seung-Hwan Baek, Ivan Laptev, Suha Kwak
               <br />(*equal contribution)
             </p>
+            <p class="venue">International Conference on Learning Representations (ICLR), 2027</p>
             <p class="award"><a href="#honor-ksc-2026">Outstanding Paper Award, KSC 2026</a></p>
             <div class="actions">
               <a href="https://arxiv.org/abs/2609.37334" target="_blank" rel="noopener">arXiv</a>
@@ -1261,11 +1191,11 @@ description: >-
               class="thumb"
           /></a>
           <div>
-            <div class="venue">arXiv · 2026</div>
             <h3>When to Switch: Reliable Action-Chunk Extension for Vision-Language-Action Models</h3>
             <p class="authors">
               Seonghoon Yu, Dongwon Kim, HyungRok Jung, <span class="me">Yoonjae Baek</span>, Byung-kwan Lee, Suha Kwak, Jeany Son
             </p>
+            <p class="venue">arXiv preprint, 2026</p>
             <div class="actions">
               <a href="https://arxiv.org/abs/2610.05719" target="_blank" rel="noopener">arXiv</a>
               <a href="https://arxiv.org/pdf/2610.05719" target="_blank" rel="noopener">pdf</a>
@@ -1306,9 +1236,9 @@ description: >-
               class="thumb"
           /></a>
           <div>
-            <div class="venue">arXiv · 2026</div>
             <h3>EventCoT: Event-centric Video Chain-of-thought for Reasoning Temporal Localization</h3>
             <p class="authors">Youngkil Song, <span class="me">Yoonjae Baek</span>, Dongwon Kim, Inho Kim, Dongkeun Kim, Suha Kwak</p>
+            <p class="venue">arXiv preprint, 2026</p>
             <p class="award"><a href="#honor-ipiu-2026">Gold Prize, IPIU 2026</a></p>
             <div class="actions">
               <a href="https://arxiv.org/abs/2607.04872" target="_blank" rel="noopener">arXiv</a>
@@ -1342,11 +1272,11 @@ description: >-
             ><img src="{{ '/assets/img/publication_preview/dpseg-thumb.jpg' | relative_url }}" loading="lazy" alt="DPSeg teaser" class="thumb"
           /></a>
           <div>
-            <div class="venue"><span class="accepted">Neurocomputing</span> 2026</div>
             <h3>Dual Path Semantic Segmentation with Locality Guidance Tokens</h3>
             <p class="authors">
               Jaeik Kim, <span class="me">Yoonjae Baek</span>, Aecheon Jung, Hongyeob Kim, Soyun Choi, Youngeun Kim, Jaeyoung Do, Sungeun Hong
             </p>
+            <p class="venue">Neurocomputing, 2026</p>
             <div class="actions">
               <a href="https://doi.org/10.1016/j.neucom.2026.135268" target="_blank" rel="noopener">paper</a>
               <button type="button" data-panel="abstract" aria-expanded="false">abstract</button>
@@ -1386,21 +1316,13 @@ description: >-
               <span class="ts">Feb 2025 – Present</span>
             </div>
             <p><a href="https://cvlab.postech.ac.kr" target="_blank" rel="noopener">Computer Vision Lab</a>, POSTECH</p>
-            <p class="meta">Pohang, South Korea</p>
           </li>
           <li>
             <div class="entry-head">
               <h3>Undergraduate Research Intern</h3>
               <span class="ts">Jan 2024 – Jun 2024</span>
             </div>
-            <p>
-              <a href="https://aim.skku.edu/" target="_blank" rel="noopener">AI &amp; Media (AIM) Lab</a>,
-              <a href="https://www.skku.edu/" target="_blank" rel="noopener">Sungkyunkwan University</a>
-            </p>
-            <p class="meta">
-              Advisor: <span class="nb">Prof. <a href="https://www.csehong.com/" target="_blank" rel="noopener">Sungeun Hong</a></span>
-            </p>
-            <p class="meta">Seoul, South Korea</p>
+            <p><a href="https://aim.skku.edu/" target="_blank" rel="noopener">AI &amp; Media (AIM) Lab</a>, Sungkyunkwan University</p>
           </li>
           <li>
             <div class="entry-head">
@@ -1408,7 +1330,6 @@ description: >-
               <span class="ts">Nov 2019 – Nov 2020</span>
             </div>
             <p>Department of Computer Education, Sungkyunkwan University</p>
-            <p class="meta">Seoul, South Korea</p>
           </li>
         </ol>
       </section>
@@ -1422,8 +1343,6 @@ description: >-
               <span class="ts">Feb 2025 – Present</span>
             </div>
             <p>POSTECH, Graduate School of Artificial Intelligence</p>
-            <p class="meta">Advisor: <span class="nb">Prof. Suha Kwak</span></p>
-            <p class="meta">Pohang, South Korea</p>
           </li>
           <li>
             <div class="entry-head">
@@ -1431,8 +1350,6 @@ description: >-
               <span class="ts">Mar 2018 – Feb 2025</span>
             </div>
             <p>Sungkyunkwan University</p>
-            <p class="meta">Advisor: <span class="nb">Prof. Sungeun Hong</span></p>
-            <p class="meta">Seoul, South Korea</p>
           </li>
         </ol>
       </section>
@@ -1444,7 +1361,7 @@ description: >-
             <span class="ts">Dec 2026</span>
             <span
               ><strong>Outstanding Paper Award</strong>, Korea Software Congress <span class="nb">(KSC 2026)</span>
-              <span class="sub">Gyeongju, South Korea</span>
+
               <span class="sub">Self-Compensating VLA</span></span
             >
           </li>
@@ -1452,15 +1369,13 @@ description: >-
             <span class="ts">Feb 2026</span>
             <span
               ><strong>Gold Prize</strong>, 38th Workshop on Image Processing and Image Understanding <span class="nb">(IPIU 2026)</span>
-              <span class="sub">Jeju, South Korea</span>
+
               <span class="sub">Top 3 of 368 papers · EventCoT</span></span
             >
           </li>
           <li>
             <span class="ts">Sep 2025</span>
-            <span
-              >Student Volunteer, Conference on Robot Learning <span class="nb">(CoRL 2025)</span> <span class="sub">Seoul, South Korea</span></span
-            >
+            <span>Student Volunteer, Conference on Robot Learning <span class="nb">(CoRL 2025)</span> </span>
           </li>
         </ul>
       </section>
@@ -1636,7 +1551,7 @@ description: >-
             },
             { rootMargin: "0px 0px -6% 0px" }
           );
-          document.querySelectorAll(".section h2, .section > p, .tags-label, .tags, .timeline li, .news li, .pub").forEach(function (el) {
+          document.querySelectorAll(".section h2, .section > p, .timeline li, .news li, .pub").forEach(function (el) {
             el.classList.add("reveal");
             revealer.observe(el);
           });
